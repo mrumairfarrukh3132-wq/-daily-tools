@@ -89,3 +89,44 @@ const labels={en:['Your everyday <em>smart tools</em>','Simple, fast and useful 
   },true);
   const close=$id('close');if(close){close.addEventListener('click',()=>{$id('modal').classList.remove('scientific-mode')})}
 })();
+
+/* Daily Tools v3: dedicated tool workspace, favorites and device backup. */
+(function(){
+ const style=document.createElement('style');
+ style.textContent='#modal.tool-workspace{display:flex;align-items:stretch;padding:0;background:#06112a}#modal.tool-workspace .dialog{width:100%;height:100%;max-height:100%;max-width:100%;border:0;border-radius:0;padding:18px;background:radial-gradient(ellipse at 90% 0,#153b75 0,transparent 38%),#08162f;overflow:auto}#modal.tool-workspace .head{position:sticky;top:-18px;z-index:2;padding:8px 0 14px;background:#08162f}#modal.tool-workspace #mtitle{font-size:22px}.workspace-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 18px}.workspace-top .secondary{width:auto;margin:0;min-width:104px}.workspace-panel{max-width:720px;margin:0 auto}#modal.tool-workspace #mbody>.primary{max-width:720px;display:block;margin:18px auto}#modal.tool-workspace .result{max-width:720px;margin:16px auto;font-size:16px;line-height:1.6}.workspace-history{max-width:720px;margin:18px auto;padding:16px;border:1px solid #294875;border-radius:16px;background:#0b1d3d}.workspace-history h3{margin:0 0 8px;font-size:16px}.workspace-history-row{padding:10px 0;border-top:1px solid #233d65;color:#dce8fa;overflow-wrap:anywhere}.workspace-actions{display:flex;gap:9px;flex-wrap:wrap;max-width:720px;margin:12px auto}.workspace-actions button{flex:1;min-width:120px}.tool-fav{color:#ffd66b!important}';
+ document.head.appendChild(style);
+ const modal=document.getElementById('modal'),mbody=document.getElementById('mbody');
+ const fav=()=>{try{return JSON.parse(localStorage.getItem('dt-favorites')||'[]')}catch{return[]}};
+ const hist=()=>{try{return JSON.parse(localStorage.getItem('dt-tool-history')||'{}')}catch{return{}}};
+ const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const legacyOpen=open;
+ open=function(id){
+   legacyOpen(id);
+   const item=data.find(x=>x[0]===id); if(!item)return;
+   modal.classList.add('tool-workspace');
+   const head=document.createElement('div');head.className='workspace-top';
+   const saved=fav().includes(id);
+   head.innerHTML='<span class="muted">Dedicated workspace · Saved on this device</span><button class="secondary '+(saved?'tool-fav':'')+'" id="workspaceFav">'+(saved?'★ Saved':'☆ Save tool')+'</button>';
+   mbody.insertBefore(head,mbody.firstChild);
+   const panel=document.createElement('div');panel.className='workspace-panel';
+   const actions=document.createElement('div');actions.className='workspace-actions';
+   actions.innerHTML='<button class="secondary" id="workspaceCopy">Copy result</button><button class="secondary" id="workspaceReset">Reset inputs</button>';
+   const history=document.createElement('section');history.className='workspace-history';
+   const renderHistory=()=>{const h=hist()[id]||[];history.innerHTML='<h3>Recent results</h3>'+(h.length?h.slice(0,8).map(x=>'<div class="workspace-history-row"><div>'+esc(x.result)+'</div><small class="muted">'+esc(x.date)+'</small></div>').join(''):'<p class="muted">Your calculations for this tool will be saved here.</p>')};
+   [...mbody.children].filter(n=>n!==head).forEach(n=>panel.appendChild(n));
+   mbody.appendChild(panel);mbody.appendChild(actions);mbody.appendChild(history);renderHistory();
+   const run=document.getElementById('run');
+   if(run){const prior=run.onclick;run.onclick=()=>{if(prior)prior();setTimeout(()=>{const r=document.getElementById('result');if(r&&!r.hidden){const all=hist();all[id]=[{result:r.innerText||r.textContent,date:new Date().toLocaleString()},...(all[id]||[])].slice(0,30);save('dt-tool-history',all);renderHistory()}},0)}}
+   document.getElementById('workspaceFav').onclick=()=>{let f=fav();if(f.includes(id))f=f.filter(x=>x!==id);else f.unshift(id);save('dt-favorites',f);const b=document.getElementById('workspaceFav');b.textContent=f.includes(id)?'★ Saved':'☆ Save tool';b.classList.toggle('tool-fav',f.includes(id))};
+   document.getElementById('workspaceCopy').onclick=async()=>{const r=document.getElementById('result'),value=r&&!r.hidden?(r.innerText||r.textContent):'';if(!value){alert('Calculate a result first.');return}try{await navigator.clipboard.writeText(value)}catch{const t=document.createElement('textarea');t.value=value;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}alert('Result copied.')};
+   document.getElementById('workspaceReset').onclick=()=>{panel.querySelectorAll('input,textarea').forEach(e=>{e.value=e.type==='color'?'#1677ff':''});panel.querySelectorAll('select').forEach(e=>e.selectedIndex=0);const r=document.getElementById('result');if(r){r.hidden=true;r.innerHTML=''}};
+ };
+ document.getElementById('close').addEventListener('click',()=>modal.classList.remove('tool-workspace'));
+ const exportBtn=document.getElementById('exportBackup');
+ if(exportBtn)exportBtn.onclick=()=>{const backup={app:'Daily Tools',version:3,language:localStorage.getItem('dt-lang')||'en',favorites:fav(),history:hist(),calculatorHistory:JSON.parse(localStorage.getItem('dt-calc-history')||'[]'),exportedAt:new Date().toISOString()};const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='daily-tools-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+ const toolsRoot=document.getElementById('tools');
+ if(toolsRoot)toolsRoot.addEventListener('change',e=>{if(e.target.id!=='importBackup')return;const file=e.target.files&&e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const b=JSON.parse(reader.result);if(b.app!=='Daily Tools')throw Error();if(b.language&&['en','ur','es','ar'].includes(b.language)){localStorage.setItem('dt-lang',b.language);localStorage.setItem('dt-favorites',JSON.stringify(b.favorites||[]));localStorage.setItem('dt-tool-history',JSON.stringify(b.history||{}));localStorage.setItem('dt-calc-history',JSON.stringify(b.calculatorHistory||[]));alert('Backup restored. Reload the app to apply all settings.')}else throw Error()}catch{alert('Invalid or unsupported backup file.')}};reader.readAsText(file)});
+ const originalRender=render;
+ render=function(){originalRender();if(page==='settings'){const box=document.querySelector('#tools .account-box');if(box&&!document.getElementById('clearLocalData')){const more=document.createElement('div');more.className='account-box';more.innerHTML='<h3>Privacy & storage</h3><p>Favorites and calculation history stay on this device unless you export a backup.</p><button class="secondary" id="clearLocalData">Clear saved tool history</button><button class="secondary" id="clearFavorites">Clear favorites</button>';document.getElementById('tools').appendChild(more);document.getElementById('clearLocalData').onclick=()=>{if(confirm('Clear all saved calculation history?')){localStorage.removeItem('dt-tool-history');localStorage.removeItem('dt-calc-history');alert('History cleared.')}};document.getElementById('clearFavorites').onclick=()=>{if(confirm('Remove all favorite tools?')){localStorage.removeItem('dt-favorites');alert('Favorites cleared.')}}}}};
+})();
