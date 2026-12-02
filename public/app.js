@@ -243,3 +243,45 @@ case'round':body=two('Number','Decimal places');fn=()=>{let p=Math.max(0,Math.mi
     const title=document.getElementById('mtitle');if(title)title.textContent=item[1];
   };
 })();
+
+
+/* Daily Tools v6: mini-app swipe minimize/restore and startup splash timing. */
+(function installImmersiveWorkspace(){
+  const modal=document.getElementById('modal');
+  const nav=document.getElementById('bottomNav');
+  const close=document.getElementById('close');
+  const splash=document.getElementById('bootSplash');
+  if(splash) window.setTimeout(()=>splash.classList.add('done'),1100);
+  if(!modal)return;
+  if(close){close.setAttribute('aria-label','Close mini app');close.title='Close mini app';}
+  const sync=()=>{
+    const open=modal.classList.contains('show');
+    if(!open)modal.classList.remove('is-minimized');
+    if(nav){
+      nav.style.display=open&&!modal.classList.contains('is-minimized')?'none':'';
+    }
+  };
+  new MutationObserver(sync).observe(modal,{attributes:true,attributeFilter:['class']});
+  sync();
+  let start=null;
+  modal.addEventListener('pointerdown',e=>{
+    if(!modal.classList.contains('show'))return;
+    const rect=modal.getBoundingClientRect();
+    const y=e.clientY-rect.top;
+    const minimized=modal.classList.contains('is-minimized');
+    if((!minimized&&y>115)||(minimized&&y<rect.height-110))return;
+    start={x:e.clientX,y:e.clientY,id:e.pointerId};
+  },{passive:true});
+  modal.addEventListener('pointerup',e=>{
+    if(!start||start.id!==e.pointerId)return;
+    const dx=e.clientX-start.x,dy=e.clientY-start.y;
+    if(Math.abs(dy)>65&&Math.abs(dy)>Math.abs(dx)*1.25){
+      if(dy>0&&!modal.classList.contains('is-minimized'))modal.classList.add('is-minimized');
+      else if(dy<0&&modal.classList.contains('is-minimized'))modal.classList.remove('is-minimized');
+    }
+    start=null;
+    sync();
+  },{passive:true});
+  modal.addEventListener('pointercancel',()=>{start=null},{passive:true});
+  if(close)close.addEventListener('click',()=>{modal.classList.remove('is-minimized')});
+})();
