@@ -300,4 +300,6 @@ case'round':body=two('Number','Decimal places');fn=()=>{let p=Math.max(0,Math.mi
   modal.addEventListener('pointercancel',()=>{start=null},{passive:true});
   if(close)close.addEventListener('click',()=>{modal.classList.remove('is-minimized')});
 })();
-\n/* Apply saved appearance preference on startup. */\n(function dailyToolsApplySavedTheme(){const mode=localStorage.getItem('dt-theme')||'dark';const actual=mode==='system'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):mode;document.documentElement.dataset.theme=actual;})();\n
+
+/* Apply saved appearance preference on startup. */
+(function dailyToolsApplySavedTheme(){const mode=localStorage.getItem('dt-theme')||'dark';const actual=mode==='system'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):mode;document.documentElement.dataset.theme=actual;})();
