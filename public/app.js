@@ -155,3 +155,51 @@ case'round':body=two('Number','Decimal places');fn=()=>{let p=Math.max(0,Math.mi
    };
  };
 })();
+
+
+/* Daily Tools v4: individual mini-app landing panels for every tool. */
+(function installMiniAppScreens(){
+  const css=document.createElement('style');
+  css.textContent=`
+  #modal.tool-workspace .miniapp-hero{--accent:#18d4e8;position:relative;overflow:hidden;max-width:720px;margin:4px auto 18px;padding:22px;border:1px solid color-mix(in srgb,var(--accent),transparent 48%);border-radius:22px;background:radial-gradient(circle at 92% 10%,color-mix(in srgb,var(--accent),transparent 72%),transparent 42%),linear-gradient(135deg,#102953,#0a1938)}
+  .miniapp-hero:after{content:"";position:absolute;width:130px;height:130px;border:1px solid color-mix(in srgb,var(--accent),transparent 70%);border-radius:50%;right:-38px;bottom:-72px;box-shadow:0 0 0 18px color-mix(in srgb,var(--accent),transparent 90%),0 0 0 38px color-mix(in srgb,var(--accent),transparent 94%)}
+  .miniapp-kicker{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);font-weight:800}
+  .miniapp-titleline{display:flex;align-items:center;gap:13px;margin:8px 0}
+  .miniapp-icon{width:54px;height:54px;flex:none;display:grid;place-items:center;border-radius:17px;background:color-mix(in srgb,var(--accent),#07152f 78%);font-size:29px}
+  .miniapp-titleline h2{margin:0;font-size:23px;line-height:1.15}
+  .miniapp-desc{margin:8px 0 0;color:#c1d1ed;line-height:1.55;max-width:520px}
+  .miniapp-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+  .miniapp-meta span{font-size:11px;padding:6px 10px;border-radius:999px;background:#07152f;color:#c5d6f2;border:1px solid #294875}
+  .miniapp-related{max-width:720px;margin:16px auto;padding:14px;border:1px solid #294875;border-radius:16px;background:#0b1d3d}
+  .miniapp-related h3{font-size:14px;margin:0 0 10px}
+  .miniapp-related-list{display:flex;gap:8px;overflow-x:auto}
+  .miniapp-related button{white-space:nowrap;border:1px solid #31517f;background:#10264d;color:#eaf2ff;border-radius:12px;padding:9px 12px}
+  #modal.tool-workspace .workspace-panel>.muted{max-width:720px;margin:0 auto 12px}
+  `;
+  document.head.appendChild(css);
+  const palettes={
+    'Calculators':'#39c6ff','Date & Time':'#a78bfa','Converters':'#20d9b5',
+    'Health & Fitness':'#fb7185','Travel':'#fbbf24','Text Tools':'#60a5fa',
+    'Everyday':'#c084fc','Education':'#34d399','Business':'#f59e0b','Mathematics':'#22d3ee'
+  };
+  const prev=window.open;
+  window.open=function(id){
+    prev(id);
+    const item=data.find(x=>x[0]===id);
+    const panel=document.querySelector('#mbody .workspace-panel');
+    if(!item||!panel||document.getElementById('miniappHero'))return;
+    const accent=palettes[item[2]]||'#18d4e8';
+    const hero=document.createElement('section');
+    hero.className='miniapp-hero';hero.id='miniappHero';hero.style.setProperty('--accent',accent);
+    hero.innerHTML='<div class="miniapp-kicker">Daily Tools · Mini App</div><div class="miniapp-titleline"><div class="miniapp-icon">'+item[3]+'</div><div><h2>'+item[1]+'</h2><div class="muted">'+item[2]+'</div></div></div><p class="miniapp-desc">'+item[4]+'. Enter your values below and calculate instantly. Your recent results are saved on this device.</p><div class="miniapp-meta"><span>✓ Works on device</span><span>↻ Recent history</span><span>☆ Save to favourites</span></div>';
+    panel.insertBefore(hero,panel.firstChild);
+    const related=data.filter(x=>x[0]!==id&&x[2]===item[2]).slice(0,5);
+    if(related.length){
+      const box=document.createElement('section');box.className='miniapp-related';
+      box.innerHTML='<h3>More '+item[2]+' tools</h3><div class="miniapp-related-list">'+related.map(x=>'<button type="button" data-miniapp-related="'+x[0]+'">'+x[3]+' '+x[1]+'</button>').join('')+'</div>';
+      document.querySelector('#mbody').appendChild(box);
+      box.addEventListener('click',e=>{const b=e.target.closest('[data-miniapp-related]');if(!b)return;window.open(b.dataset.miniappRelated)});
+    }
+    const title=document.getElementById('mtitle');if(title)title.textContent=item[1];
+  };
+})();
