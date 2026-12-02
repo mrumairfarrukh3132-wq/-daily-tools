@@ -52,7 +52,7 @@ let dom;
     grade:{a:'80',b:'100'}, breakEven:{a:'1000',b:'20',c:'10'},
     hourly:{a:'50000',b:'8',c:'26'}, overtime:{a:'200',b:'5'},
     percentagechange:{a:'100',b:'120'}, round:{a:'1.2345',b:'2'},
-    roman:{a:'14'}, unix:{a:'1700000000'}, markup:{a:'100',b:'20'},
+    roman:{a:'14'}, base:{a:'100'}, unix:{a:'1700000000'}, markup:{a:'100',b:'20'},
     commission:{a:'1000',b:'5'}, average:{a:'12, 18, 20, 25'}
   };
   const textValues = {
@@ -65,7 +65,7 @@ let dom;
     percent:'2', discount:'98.00', tax:'102.00', profit:'-98.00',
     tip:'Each pays: 55.00', split:'50.00 each', compound:'1102.50', savings:'12 months',
     datediff:'2 days', time:'1.50 hours', length:'10 cm', weight:'0.1 g',
-    temp:'212.00 °F', area:'1076.39 ft²', volume:'0.1 litre', speed:'360 km/h',
+    temp:'212.00 °F', area:'1076.394 ft²', volume:'0.1 litre', speed:'360 km/h',
     bmi:'22.9', calories:'1649 kcal/day', pace:'6.00 min/km', fuel:'20.00 km/L',
     trip:'2500.00', roman:'XIV', base:'1100100', aspect:'720.00',
     color:'RGB 22, 119, 255', grade:'80.00%', gpa:'3.25',
@@ -117,6 +117,7 @@ let dom;
     }
   }
 
+  await new Promise(resolve => setTimeout(resolve, 0));
   dom.window.close();
   if (failures.length) {
     console.error('Tool tests failed:', JSON.stringify(failures, null, 2));
