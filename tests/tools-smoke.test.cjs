@@ -2,8 +2,10 @@ const { JSDOM } = require('jsdom');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 
+let dom;
 (async () => {
-  const dom = await JSDOM.fromFile(path.resolve('public/index.html'), {
+  dom = await JSDOM.fromFile(path.resolve('public/index.html'), {
+    url: 'https://daily-tools.test/',
     runScripts: 'dangerously',
     resources: 'usable',
     pretendToBeVisual: true,
