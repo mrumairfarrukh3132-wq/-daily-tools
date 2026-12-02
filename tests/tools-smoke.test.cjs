@@ -101,4 +101,4 @@ const assert = require('node:assert/strict');
   } else {
     console.log(`PASS: all ${ids.length} tools opened and returned visible results (including scientific calculator).`);
   }
-})().catch(error => { console.error(error); process.exitCode = 1; });
+})().catch(error => { console.error(error); dom?.window.close(); process.exitCode = 1; });
