@@ -19,9 +19,9 @@ let dom;
   });
   const appSource = fs.readFileSync('public/app.js', 'utf8');
   const catalogueStart = appSource.indexOf('const data=[');
-  const catalogueEnd = appSource.indexOf('];\\nconst labels', catalogueStart);
+  const catalogueEnd = appSource.indexOf('];\nconst labels', catalogueStart);
   assert.ok(catalogueStart >= 0 && catalogueEnd > catalogueStart, 'Tool catalogue should be present');
-  const ids = [...appSource.slice(catalogueStart, catalogueEnd).matchAll(/\\['([^']+)'/g)].map(match => match[1]);
+  const ids = [...appSource.slice(catalogueStart, catalogueEnd).matchAll(/\['([^']+)'/g)].map(match => match[1]);
   dom.window.eval(appSource);
 
   const w = dom.window, d = w.document;
