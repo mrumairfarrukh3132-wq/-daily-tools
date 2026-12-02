@@ -1,13 +1,13 @@
 const { JSDOM } = require('jsdom');
-const path = require('node:path');
+const fs = require('node:fs');
 const assert = require('node:assert/strict');
 
 let dom;
 (async () => {
-  dom = await JSDOM.fromFile(path.resolve('public/index.html'), {
+  const html = fs.readFileSync('public/index.html', 'utf8').replace('<script src="./app.js"></script>', '');
+  dom = new JSDOM(html, {
     url: 'https://daily-tools.test/',
     runScripts: 'dangerously',
-    resources: 'usable',
     pretendToBeVisual: true,
     beforeParse(window) {
       window.alert = () => {};
@@ -17,11 +17,7 @@ let dom;
       window.URL.revokeObjectURL = () => {};
     }
   });
-  await new Promise((resolve, reject) => {
-    if (dom.window.document.readyState === 'complete') return resolve();
-    dom.window.addEventListener('load', resolve, { once: true });
-    setTimeout(() => reject(new Error('App did not finish loading')), 15000);
-  });
+  dom.window.eval(fs.readFileSync('public/app.js', 'utf8'));
 
   const w = dom.window, d = w.document;
   const failures = [];
