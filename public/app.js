@@ -140,3 +140,18 @@ case'round':body=two('Number','Decimal places');fn=()=>{let p=Math.max(0,Math.mi
  const originalRender=render;
  render=function(){originalRender();if(page==='settings'){const box=document.querySelector('#tools .account-box');if(box&&!document.getElementById('clearLocalData')){const more=document.createElement('div');more.className='account-box';more.innerHTML='<h3>Privacy & storage</h3><p>Favorites and calculation history stay on this device unless you export a backup.</p><button class="secondary" id="clearLocalData">Clear saved tool history</button><button class="secondary" id="clearFavorites">Clear favorites</button>';document.getElementById('tools').appendChild(more);document.getElementById('clearLocalData').onclick=()=>{if(confirm('Clear all saved calculation history?')){localStorage.removeItem('dt-tool-history');localStorage.removeItem('dt-calc-history');alert('History cleared.')}};document.getElementById('clearFavorites').onclick=()=>{if(confirm('Remove all favorite tools?')){localStorage.removeItem('dt-favorites');alert('Favorites cleared.')}}}}};
 })();
+
+
+/* Ensure account backup exports all locally stored app data. */
+(function(){
+ const baseShowAccount=showAccount;
+ showAccount=function(){
+   baseShowAccount();
+   const b=document.getElementById('exportBackup');
+   if(b)b.onclick=()=>{
+     const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(d))}catch{return d}};
+     const payload={app:'Daily Tools',version:3,language:localStorage.getItem('dt-lang')||'en',favorites:read('dt-favorites',[]),history:read('dt-tool-history',{}),calculatorHistory:read('dt-calc-history',[]),exportedAt:new Date().toISOString()};
+     const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='daily-tools-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+   };
+ };
+})();
