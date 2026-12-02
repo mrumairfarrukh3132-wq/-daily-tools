@@ -46,6 +46,7 @@ let dom;
     split: {a:'100',b:'2'}, tip:{a:'100',b:'10',c:'2'},
     emi:{a:'10000',b:'5',c:'24'}, compound:{a:'1000',b:'5',c:'2'},
     savings:{a:'1200',b:'100'}, bmi:{a:'70',b:'175'}, calories:{a:'70',b:'175',c:'30'},
+    length:{a:'100'}, weight:{a:'100'}, temp:{a:'100'}, area:{a:'100'}, volume:{a:'100'}, speed:{a:'100'}, data:{a:'100'},
     pace:{a:'5',b:'30'}, fuel:{a:'100',b:'5'}, trip:{a:'100',b:'10',c:'250'},
     random:{a:'1',b:'10'}, aspect:{a:'1920',b:'1080',c:'1280'},
     grade:{a:'80',b:'100'}, breakEven:{a:'1000',b:'20',c:'10'},
@@ -56,8 +57,21 @@ let dom;
   };
   const textValues = {
     words:'Daily tools are useful', case:'hello daily tools', reverse:'hello',
-    clean:'  hello   daily   tools  ', sort:'zebra\\napple\\nbanana',
-    duplicate:'apple\\nbanana\\napple', gpa:'3, 3.5'
+    clean:'  hello   daily   tools  ', sort:'zebra\napple\nbanana',
+    duplicate:'apple\nbanana\napple', gpa:'3, 3.5'
+  };
+
+  const expected = {
+    percent:'2', discount:'98.00', tax:'102.00', profit:'-98.00',
+    tip:'Each pays: 55.00', split:'50.00 each', compound:'1102.50', savings:'12 months',
+    datediff:'2 days', time:'1.50 hours', length:'10 cm', weight:'0.1 g',
+    temp:'212.00 °F', area:'1076.39 ft²', volume:'0.1 litre', speed:'360 km/h',
+    bmi:'22.9', calories:'1649 kcal/day', pace:'6.00 min/km', fuel:'20.00 km/L',
+    trip:'2500.00', roman:'XIV', base:'1100100', aspect:'720.00',
+    color:'RGB 22, 119, 255', grade:'80.00%', gpa:'3.25',
+    markup:'120.00', commission:'50.00', breakEven:'100',
+    hourly:'240.38', overtime:'1500.00', average:'Mean: 18.7500',
+    percentagechange:'20.00% increase', round:'1.23'
   };
 
   for (const id of ids.filter(x => x !== 'calc')) {
@@ -88,6 +102,13 @@ let dom;
       const output = (result.textContent || '').trim();
       assert.ok(output.length > 0, 'Result is empty');
       assert.ok(!/Please complete|Please check your inputs|Enter valid numbers/.test(output), output);
+      if (expected[id]) assert.ok(output.includes(expected[id]), `Expected ${id} to include ${expected[id]}, got: ${output}`);
+      if (id === 'password') assert.equal(output.length, 16, 'Password length should be 16');
+      if (id === 'random') assert.ok(Number(output) >= 1 && Number(output) <= 10, 'Random number should be in range');
+      if (id === 'words') assert.ok(output.includes('4 words'), 'Word counter should count four words');
+      if (id === 'reverse') assert.equal(output, 'olleh', 'Reverse text output');
+      if (id === 'clean') assert.equal(output, 'hello daily tools', 'Clean spaces output');
+      if (id === 'duplicate') assert.ok(output.includes('Removed 1 duplicate line(s)'), 'Duplicate remover should remove one duplicate');
     } catch (error) {
       failures.push({ id, error: error.message });
     } finally {
