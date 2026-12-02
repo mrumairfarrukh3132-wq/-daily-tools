@@ -1,4 +1,7 @@
 name: Build Daily Tools Android APK
+concurrency:
+  group: daily-tools-android-build
+  cancel-in-progress: true
 on:
   workflow_dispatch:
   push:
@@ -25,7 +28,16 @@ jobs:
       - run: npm install
       - run: npx cap add android
       - run: npx cap sync android
-      - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
+      - name: Build Android APK with dependency retry
+        run: |
+          cd android
+          chmod +x gradlew
+          for attempt in 1 2 3; do
+            ./gradlew assembleDebug && exit 0
+            echo "Gradle attempt ${attempt} failed; waiting before retry..."
+            sleep 35
+          done
+          exit 1
       - uses: actions/upload-artifact@v4
         with:
           name: Daily-Tools-Android-APK
