@@ -101,7 +101,50 @@ body:has(#modal.show) #bottomNav{display:none}
 body:has(#modal.show.is-minimized) #bottomNav{display:grid}
 @media(max-width:420px){#modal.show .dialog{padding-left:12px;padding-right:12px}#modal.show .miniapp-hero{padding:16px}#modal.show .sci-key{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.boot-logo,.boot-loader:after{animation:none}#bootSplash{transition:none}}
-</style></head><body><section id="bootSplash" aria-label="Loading Daily Tools"><div class="boot-inner"><div class="boot-logo">◈</div><div class="boot-name">Daily <span>Tools</span></div><div class="boot-loader"></div></div></section><section id="intro" class="intro"><div class="intro-card"><div class="logo-mark">◈</div><h1>Welcome to <span style="color:#18d4e8">Daily Tools</span></h1><p>Your everyday toolkit, thoughtfully organised. Choose your language to get started.</p><label for="startLang">Choose your language</label><select id="startLang"><option value="en">English</option><option value="ur">اردو</option><option value="es">Español</option><option value="ar">العربية</option></select><button id="startApp" class="primary">Continue →</button><p style="font-size:12px;margin-top:18px">40+ useful tools · Fast · Simple</p></div></section><div id="appShell" class="shell"><header class="top"><button id="menuOpen" class="hamb" aria-label="Open menu">☰</button><div class="brand">◈ Daily <span>Tools</span></div><div class="lang-picker" id="langPicker"><button type="button" class="lang-trigger" id="langTrigger" aria-expanded="false"><span class="lang-globe">◎</span><span id="langCurrent">English</span><span class="lang-chevron">⌄</span></button><div class="lang-menu" id="langMenu"><button type="button" data-lang="en"><span>English</span><span class="lang-check">✓</span></button><button type="button" data-lang="ur"><span>اردو</span><span class="lang-check">✓</span></button><button type="button" data-lang="es"><span>Español</span><span class="lang-check">✓</span></button><button type="button" data-lang="ar"><span>العربية</span><span class="lang-check">✓</span></button></div><select id="lang" class="lang-native" aria-hidden="true" tabindex="-1"><option value="en">English</option><option value="ur">اردو</option><option value="es">Español</option><option value="ar">العربية</option></select></div></header><section class="hero"><div id="clockDeck" aria-label="Swipe left or right to change clock theme">
+</style>
+<style id="daily-tools-rtl-layout">
+/* Consistent RTL layout for Urdu and Arabic */
+html[dir="rtl"],html[dir="rtl"] body{direction:rtl;text-align:right}
+html[dir="rtl"] #appShell,html[dir="rtl"] #intro,html[dir="rtl"] #modal{direction:rtl;text-align:right}
+html[dir="rtl"] .top{direction:rtl;flex-direction:row-reverse}
+html[dir="rtl"] .brand{text-align:right}
+html[dir="rtl"] .lang-trigger,html[dir="rtl"] .lang-menu button{direction:rtl;text-align:right;flex-direction:row-reverse}
+html[dir="rtl"] .lang-menu{right:auto;left:0;transform-origin:top left}
+html[dir="rtl"] .drawer{margin-left:auto;margin-right:0;border-right:0;border-left:1px solid #31518a}
+html[dir="rtl"] .drawer-item,html[dir="rtl"] .category-card,html[dir="rtl"] .category-list button,
+html[dir="rtl"] #categorySheetGrid button,html[dir="rtl"] .tool{direction:rtl;text-align:right}
+html[dir="rtl"] .drawer-item,.html[dir="rtl"] .category-card{flex-direction:row}
+html[dir="rtl"] .all-tools-head,html[dir="rtl"] .workspace-top,html[dir="rtl"] .workspace-actions,
+html[dir="rtl"] .workspace-history-row,html[dir="rtl"] .miniapp-titleline,html[dir="rtl"] .miniapp-meta,
+html[dir="rtl"] .category-sheet-head{direction:rtl}
+html[dir="rtl"] .miniapp-hero,html[dir="rtl"] .miniapp-related,html[dir="rtl"] .workspace-panel,
+html[dir="rtl"] .workspace-history,html[dir="rtl"] .account-box,html[dir="rtl"] .field,
+html[dir="rtl"] .result{direction:rtl;text-align:right}
+html[dir="rtl"] .miniapp-hero:after{right:auto;left:-38px}
+html[dir="rtl"] .miniapp-related-list{direction:rtl}
+html[dir="rtl"] .field label{display:block;text-align:right}
+html[dir="rtl"] .field input:not([type="number"]):not([type="date"]):not([type="time"]):not([type="color"]),
+html[dir="rtl"] .field textarea,html[dir="rtl"] .field select,
+html[dir="rtl"] #tools input:not([type="number"]):not([type="date"]):not([type="time"]):not([type="color"]),
+html[dir="rtl"] #tools textarea,html[dir="rtl"] #tools select{direction:rtl;text-align:right}
+html[dir="rtl"] input[type="number"],html[dir="rtl"] input[type="date"],html[dir="rtl"] input[type="time"],
+html[dir="rtl"] input[type="color"],html[dir="rtl"] .sci-display,html[dir="rtl"] .sci-grid{direction:ltr;text-align:left}
+html[dir="rtl"] .sci-grid{direction:ltr}
+html[dir="rtl"] .clock-slide{direction:rtl;flex-direction:row-reverse}
+html[dir="rtl"] .clock-copy{text-align:right}
+html[dir="rtl"] .clock-dots{direction:ltr}
+html[dir="rtl"] .category-sheet-inner{direction:rtl;text-align:right}
+html[dir="rtl"] .intro-card{text-align:right}
+html[dir="rtl"] .intro label{text-align:right}
+html[dir="rtl"] .intro select{direction:rtl;text-align:right}
+html[dir="rtl"] .dt-select-trigger,html[dir="rtl"] .dt-select-option{direction:rtl;text-align:right;flex-direction:row-reverse}
+html[dir="rtl"] .dt-select-menu{left:auto;right:0}
+html[dir="rtl"] .bottom-nav{direction:rtl}
+html[dir="rtl"] .bottom-nav button{direction:rtl}
+html[dir="rtl"] .tool small,html[dir="rtl"] .tool strong{display:block;text-align:right}
+html[dir="rtl"] .miniapp-desc,html[dir="rtl"] .account-box p{ text-align:right }
+</style>
+</head><body><section id="bootSplash" aria-label="Loading Daily Tools"><div class="boot-inner"><div class="boot-logo">◈</div><div class="boot-name">Daily <span>Tools</span></div><div class="boot-loader"></div></div></section><section id="intro" class="intro"><div class="intro-card"><div class="logo-mark">◈</div><h1>Welcome to <span style="color:#18d4e8">Daily Tools</span></h1><p>Your everyday toolkit, thoughtfully organised. Choose your language to get started.</p><label for="startLang">Choose your language</label><select id="startLang"><option value="en">English</option><option value="ur">اردو</option><option value="es">Español</option><option value="ar">العربية</option></select><button id="startApp" class="primary">Continue →</button><p style="font-size:12px;margin-top:18px">40+ useful tools · Fast · Simple</p></div></section><div id="appShell" class="shell"><header class="top"><button id="menuOpen" class="hamb" aria-label="Open menu">☰</button><div class="brand">◈ Daily <span>Tools</span></div><div class="lang-picker" id="langPicker"><button type="button" class="lang-trigger" id="langTrigger" aria-expanded="false"><span class="lang-globe">◎</span><span id="langCurrent">English</span><span class="lang-chevron">⌄</span></button><div class="lang-menu" id="langMenu"><button type="button" data-lang="en"><span>English</span><span class="lang-check">✓</span></button><button type="button" data-lang="ur"><span>اردو</span><span class="lang-check">✓</span></button><button type="button" data-lang="es"><span>Español</span><span class="lang-check">✓</span></button><button type="button" data-lang="ar"><span>العربية</span><span class="lang-check">✓</span></button></div><select id="lang" class="lang-native" aria-hidden="true" tabindex="-1"><option value="en">English</option><option value="ur">اردو</option><option value="es">Español</option><option value="ar">العربية</option></select></div></header><section class="hero"><div id="clockDeck" aria-label="Swipe left or right to change clock theme">
 <div class="clock-viewport" id="clockViewport"><div class="clock-track">
 <section class="clock-slide clock-style-one"><div class="clock-copy"><div class="clock-kicker">DAILY TOOLS · YOUR TIME</div><div class="clock-time live-clock">--:--:--</div><div class="clock-date live-date">Loading date…</div><div class="clock-caption">Good time for something productive</div></div><div class="clock-face" aria-hidden="true"><i class="clock-dot"></i></div></section>
 <section class="clock-slide clock-style-two"><div class="clock-copy"><div class="clock-kicker">MINIMAL CLOCK</div><div class="clock-time live-clock">--:--:--</div><div class="clock-date live-date">Loading date…</div><div class="clock-caption">A fresh moment, every second</div></div><div class="minimal-orbit" aria-hidden="true"><span></span></div></section>
