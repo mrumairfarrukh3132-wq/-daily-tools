@@ -25,6 +25,9 @@ jobs:
           java-version: '17'
       - name: Validate app JavaScript
         run: node --check public/app.js
+      - name: Validate every tool has its own calculator handler
+        run: |
+          node --input-type=module -e 'import fs from "node:fs"; const s=fs.readFileSync("public/app.js","utf8"); const ids=[...s.matchAll(/\[\x27([^\x27]+)\x27,\x27[^\x27]+\x27,\x27[^\x27]+\x27,/g)].map(x=>x[1]); const cases=new Set([...s.matchAll(/case\s*[\x27\x22]([^\x27\x22]+)[\x27\x22]\s*:/g)].map(x=>x[1])); const missing=[...new Set(ids)].filter(x=>!cases.has(x)); console.log(`Tool IDs: ${new Set(ids).size}; handlers: ${cases.size}`); if(missing.length){console.error("Missing handlers:",missing.join(", "));process.exit(1)}'
       - run: npm install
       - run: npx cap add android
       - run: npx cap sync android
