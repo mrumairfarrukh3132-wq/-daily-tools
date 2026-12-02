@@ -36,6 +36,7 @@ const assert = require('node:assert/strict');
   expr.value = '2+3';
   expr.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
   assert.equal(d.getElementById('sciAnswer').textContent, '5', 'Scientific calculator 2+3');
+  d.getElementById('sciClose').click();
 
   const dates = { age: '2000-01-01', datediff: '2020-01-01', adddays: '2020-01-01', countdown: '2030-01-01' };
   const numeric = {
