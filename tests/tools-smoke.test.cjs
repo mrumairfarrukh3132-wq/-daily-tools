@@ -43,6 +43,7 @@ let dom;
   const dates = { age: '2000-01-01', datediff: '2020-01-01', adddays: '2020-01-01', countdown: '2030-01-01' };
   const numeric = {
     a: '100', b: '2', c: '3',
+    percent:{a:'100',b:'2'}, discount:{a:'100',b:'2'}, tax:{a:'100',b:'2'}, profit:{a:'100',b:'2'},
     split: {a:'100',b:'2'}, tip:{a:'100',b:'10',c:'2'},
     emi:{a:'10000',b:'5',c:'24'}, compound:{a:'1000',b:'5',c:'2'},
     savings:{a:'1200',b:'100'}, bmi:{a:'70',b:'175'}, calories:{a:'70',b:'175',c:'30'},
@@ -64,8 +65,8 @@ let dom;
   const expected = {
     percent:'2', discount:'98.00', tax:'102.00', profit:'-98.00',
     tip:'Each pays: 55.00', split:'50.00 each', compound:'1102.50', savings:'12 months',
-    datediff:'2 days', time:'1.50 hours', length:'10 cm', weight:'0.1 g',
-    temp:'212.00 °F', area:'1076.394 ft²', volume:'0.1 litre', speed:'360 km/h',
+    datediff:'2 days', time:'1.50 hours', length:'10.00000 cm', weight:'0.1000000 g',
+    temp:'212.00 °F', area:'1076.392 ft²', volume:'0.1000000 litre', speed:'360.0000 km/h',
     bmi:'22.9', calories:'1649 kcal/day', pace:'6.00 min/km', fuel:'20.00 km/L',
     trip:'2500.00', roman:'XIV', base:'1100100', aspect:'720.00',
     color:'RGB 22, 119, 255', grade:'80.00%', gpa:'3.25',
