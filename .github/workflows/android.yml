@@ -1,6 +1,6 @@
 name: Build Daily Tools Android APK
 concurrency:
-  group: daily-tools-android-build
+  group: daily-tools-automated-test-build
   cancel-in-progress: true
 on:
   workflow_dispatch:
