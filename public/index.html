@@ -98,17 +98,16 @@ select:not(.lang-native) option{background:#0b1d3a;color:#edf5ff}
 <script>
 (function(){
  const nav=document.getElementById('bottomNav'),sheet=document.getElementById('categorySheet'),grid=document.getElementById('categorySheetGrid');
- function updateNav(){const p=window.dailyToolsPage||'home';nav.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===p||(p==='all'&&b.dataset.nav==='all')))}
+ function updateNav(){if(!nav.querySelector('button.active'))nav.querySelector('[data-nav=home]')?.classList.add('active')}
  function showCategories(){grid.innerHTML='';document.querySelectorAll('#categoryCards [data-open-cat]').forEach(card=>{const b=document.createElement('button');b.innerHTML=card.innerHTML;b.addEventListener('click',()=>{const name=card.dataset.openCat;sheet.classList.remove('show');window.openPage('all');setTimeout(()=>{const c=document.querySelector('#drawerCategories [data-cat="'+CSS.escape(name)+'"]');if(c)c.click();},0)});grid.appendChild(b)});sheet.classList.add('show')}
- nav.addEventListener('click',e=>{const b=e.target.closest('[data-nav]');if(!b)return;const p=b.dataset.nav;if(p==='categories'){showCategories();return}window.openPage(p);updateNav()});
+ nav.addEventListener('click',e=>{const b=e.target.closest('[data-nav]');if(!b)return;const p=b.dataset.nav;if(p==='categories'){showCategories();return}window.openPage(p);nav.querySelectorAll('[data-nav]').forEach(x=>x.classList.toggle('active',x===b))});
  document.getElementById('closeCategorySheet').addEventListener('click',()=>sheet.classList.remove('show'));
  sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.classList.remove('show')});
  const clock=()=>{const d=new Date(),t=document.getElementById('liveClock'),date=document.getElementById('liveDate');if(t)t.textContent=d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'});if(date)date.textContent=d.toLocaleDateString([], {weekday:'long',day:'numeric',month:'long',year:'numeric'})};
  clock();setInterval(clock,1000);
  const themes=['Good time for something productive','Small tools. Big everyday help','Your daily shortcuts, all in one place'];
  document.querySelectorAll('.clock-theme').forEach((el,i)=>{el.textContent=themes[i];el.style.cssText+='display:flex;align-items:flex-end;justify-content:flex-end;padding:0 16px 9px 0;color:#b5d4ee;font-size:10px;text-align:right;max-width:58%;left:auto'});
- const oldRender=window.render;if(oldRender)window.render=function(){oldRender();updateNav();};
- document.addEventListener('click',e=>{if(e.target.closest('[data-page]'))setTimeout(updateNav,0)});
+  document.addEventListener('click',e=>{if(e.target.closest('[data-page]'))setTimeout(updateNav,0)});
  window.addEventListener('load',updateNav);
 })();
 </script>
