@@ -1,71 +1,46 @@
 name: Build Dogar POS Android APK
-
 on:
-  workflow_dispatch:
-  push:
-    branches:
-      - dogar-pos-foundation
+  pull_request:
+    branches: [main]
     paths:
       - 'dogar-pos/mobile/**'
       - '.github/workflows/dogar-pos-android.yml'
-
+  workflow_dispatch:
 permissions:
   contents: read
-
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: dogar-pos/mobile
     steps:
-      - name: Checkout
+      - name: Checkout source
         uses: actions/checkout@v4
-
-      - name: Set up Java
+      - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-
-      - name: Set up Flutter
+      - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
           channel: stable
-          cache: true
-
-      - name: Generate Android project files
-        working-directory: dogar-pos/mobile
+      - name: Generate Android platform
         run: flutter create --platforms=android --project-name dogar_pos .
-
-      - name: Set Android application ID
-        working-directory: dogar-pos/mobile
-        shell: bash
+      - name: Set application id
         run: |
-          FILE="android/app/build.gradle"
-          if [ ! -f "$FILE" ]; then FILE="android/app/build.gradle.kts"; fi
-          if [[ "$FILE" == *.kts ]]; then
-            sed -i 's/applicationId = "[^"]*"/applicationId = "com.dogarfoods.pos"/' "$FILE"
-            sed -i 's/namespace = "[^"]*"/namespace = "com.dogarfoods.pos"/' "$FILE"
-          else
-            sed -i "s/applicationId '[^']*'/applicationId 'com.dogarfoods.pos'/" "$FILE"
-            sed -i "s/namespace '[^']*'/namespace 'com.dogarfoods.pos'/" "$FILE"
-          fi
-
-      - name: Resolve packages
-        working-directory: dogar-pos/mobile
+          sed -i 's/applicationId = ".*"/applicationId = "com.dogarfoods.pos"/' android/app/build.gradle.kts
+          sed -i 's/namespace = ".*"/namespace = "com.dogarfoods.pos"/' android/app/build.gradle.kts
+      - name: Install dependencies
         run: flutter pub get
-
-      - name: Analyze Flutter code
-        working-directory: dogar-pos/mobile
+      - name: Analyze
         run: flutter analyze
-
       - name: Build debug APK
-        working-directory: dogar-pos/mobile
         run: flutter build apk --debug
-
-      - name: Upload installable APK
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Dogar-POS-Foundation-APK
+          name: Dogar-POS-Android-APK
           path: dogar-pos/mobile/build/app/outputs/flutter-apk/app-debug.apk
           if-no-files-found: error
-          retention-days: 14
