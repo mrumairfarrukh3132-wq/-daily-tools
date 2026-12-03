@@ -31,6 +31,8 @@ jobs:
         run: npm install --no-save jsdom@24
       - name: Run all tool smoke tests
         run: timeout 30s node tests/startup.test.cjs
+      - name: Test every calculator and utility
+        run: timeout 30s node tests/tools-smoke.test.cjs
       - run: npm install
       - run: npx cap add android
       - run: npx cap sync android
