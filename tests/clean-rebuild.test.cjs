@@ -66,5 +66,5 @@ for(const id of ids){
  d.querySelector('#toolClose').click();
 }
 assert.equal(d.querySelectorAll('[data-tool]').length,51);
-console.log('PASS: startup rendered all 50 tools and each tool opened and returned a result.');
+console.log('PASS: startup rendered all 51 tools and each tool opened and returned a result.');
 dom.window.close();
