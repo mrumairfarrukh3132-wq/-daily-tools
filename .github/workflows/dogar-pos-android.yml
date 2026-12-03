@@ -1,5 +1,10 @@
 name: Build Dogar POS Android APK
 on:
+  push:
+    branches: [dogar-pos-foundation]
+    paths:
+      - 'dogar-pos/mobile/**'
+      - '.github/workflows/dogar-pos-android.yml'
   pull_request:
     branches: [main]
     paths:
