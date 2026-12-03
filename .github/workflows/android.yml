@@ -1,6 +1,6 @@
 name: Build Daily Tools Android APK
 concurrency:
-  group: daily-tools-automated-test-build
+  group: daily-tools-automated-test-build-v2
   cancel-in-progress: true
 on:
   workflow_dispatch:
@@ -14,6 +14,7 @@ on:
       - '.github/workflows/android.yml'
 jobs:
   build:
+    timeout-minutes: 5
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
