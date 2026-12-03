@@ -1,281 +1,51 @@
 import 'package:flutter/material.dart';
-
-void main() {
-  WidgetsFlutterBinding.ensureInitialized();
-  runApp(const DogarPosApp());
-}
-
-class DogarPosApp extends StatelessWidget {
-  const DogarPosApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    const red = Color(0xFFC62828);
-    return MaterialApp(
-      title: 'Dogar Foods & Sajji POS',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: red,
-          primary: red,
-          surface: Colors.white,
-        ),
-        scaffoldBackgroundColor: const Color(0xFFF7F7F8),
-        appBarTheme: const AppBarTheme(
-          backgroundColor: Colors.white,
-          foregroundColor: Color(0xFF202124),
-          elevation: 0,
-          centerTitle: false,
-        ),
-        cardTheme: CardThemeData(
-          color: Colors.white,
-          elevation: 0,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(18),
-            side: const BorderSide(color: Color(0xFFECEDEF)),
-          ),
-        ),
-      ),
-      home: const PosHomeScreen(),
-    );
-  }
-}
-
-class PosHomeScreen extends StatelessWidget {
-  const PosHomeScreen({super.key});
-
-  static const _red = Color(0xFFC62828);
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        titleSpacing: 18,
-        title: const Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'DOGAR FOODS & SAJJI',
-              style: TextStyle(fontSize: 15, fontWeight: FontWeight.w900, letterSpacing: .5),
-            ),
-            SizedBox(height: 2),
-            Text(
-              'POINT OF SALE',
-              style: TextStyle(fontSize: 10, color: Colors.black54, letterSpacing: 1.4),
-            ),
-          ],
-        ),
-        actions: [
-          IconButton(
-            tooltip: 'Notifications',
-            onPressed: () => _showMessage(context, 'Notifications module is not connected yet.'),
-            icon: const Icon(Icons.notifications_none_rounded),
-          ),
-          const SizedBox(width: 6),
-        ],
-        bottom: const PreferredSize(
-          preferredSize: Size.fromHeight(1),
-          child: Divider(height: 1, color: Color(0xFFECEDEF)),
-        ),
-      ),
-      drawer: const _PosDrawer(),
-      body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 18, 16, 28),
-          children: [
-            Container(
-              padding: const EdgeInsets.all(18),
-              decoration: BoxDecoration(
-                color: _red,
-                borderRadius: BorderRadius.circular(22),
-              ),
-              child: const Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('WELCOME BACK', style: TextStyle(color: Colors.white70, fontSize: 11, letterSpacing: 1.5, fontWeight: FontWeight.w700)),
-                  SizedBox(height: 7),
-                  Text('Restaurant Dashboard', style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w800)),
-                  SizedBox(height: 5),
-                  Text('Manage orders, kitchen, billing and service from one place.', style: TextStyle(color: Colors.white, height: 1.4, fontSize: 13)),
-                ],
-              ),
-            ),
-            const SizedBox(height: 22),
-            const _SectionHeading(title: 'QUICK ACTIONS', subtitle: 'Daily restaurant operations'),
-            const SizedBox(height: 12),
-            GridView.count(
-              crossAxisCount: 2,
-              crossAxisSpacing: 12,
-              mainAxisSpacing: 12,
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              childAspectRatio: 1.42,
-              children: [
-                _ActionTile(icon: Icons.add_shopping_cart_rounded, title: 'New Order', detail: 'Dine-in / Takeaway', onTap: () => _showMessage(context, 'Order entry module is next in development.')),
-                _ActionTile(icon: Icons.receipt_long_rounded, title: 'Orders', detail: 'View order queue', onTap: () => _showMessage(context, 'Live order queue is next in development.')),
-                _ActionTile(icon: Icons.soup_kitchen_rounded, title: 'Kitchen', detail: 'Kitchen tickets', onTap: () => _showMessage(context, 'Kitchen display and KOT routing are next in development.')),
-                _ActionTile(icon: Icons.table_restaurant_rounded, title: 'Tables & Halls', detail: 'Floor management', onTap: () => _showMessage(context, 'Editable halls, floors and tables are next in development.')),
-              ],
-            ),
-            const SizedBox(height: 22),
-            const _SectionHeading(title: 'MANAGEMENT', subtitle: 'Configure and monitor your restaurant'),
-            const SizedBox(height: 12),
-            _ManagementTile(icon: Icons.restaurant_menu_rounded, title: 'Menu & Categories', subtitle: 'Items, prices and availability', onTap: () => _showMessage(context, 'Menu management is not connected yet.')),
-            _ManagementTile(icon: Icons.print_rounded, title: 'Printer Settings', subtitle: 'Kitchen KOT and customer receipt printers', onTap: () => _showMessage(context, 'Printer profiles and test printing are not connected yet.')),
-            _ManagementTile(icon: Icons.bar_chart_rounded, title: 'Reports', subtitle: 'Sales, payments and order reports', onTap: () => _showMessage(context, 'Reports are not connected yet.')),
-            _ManagementTile(icon: Icons.settings_rounded, title: 'Restaurant Settings', subtitle: 'Restaurant profile, staff and permissions', onTap: () => _showMessage(context, 'Restaurant settings are not connected yet.')),
-            const SizedBox(height: 16),
-            const Center(
-              child: Text('FOUNDATION BUILD • 0.1.0', style: TextStyle(color: Colors.black38, fontSize: 10, letterSpacing: 1.1, fontWeight: FontWeight.w700)),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _PosDrawer extends StatelessWidget {
-  const _PosDrawer();
-
-  @override
-  Widget build(BuildContext context) {
-    return Drawer(
-      backgroundColor: Colors.white,
-      child: SafeArea(
-        child: Column(
-          children: [
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.fromLTRB(20, 26, 20, 22),
-              color: const Color(0xFFC62828),
-              child: const Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Icon(Icons.restaurant_rounded, color: Colors.white, size: 34),
-                  SizedBox(height: 12),
-                  Text('DOGAR FOODS & SAJJI', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 16)),
-                  Text('POS CONTROL PANEL', style: TextStyle(color: Colors.white70, fontSize: 10, letterSpacing: 1.3)),
-                ],
-              ),
-            ),
-            _DrawerItem(icon: Icons.dashboard_rounded, title: 'Dashboard'),
-            _DrawerItem(icon: Icons.point_of_sale_rounded, title: 'New Order'),
-            _DrawerItem(icon: Icons.receipt_long_rounded, title: 'All Orders'),
-            _DrawerItem(icon: Icons.people_alt_rounded, title: 'Staff & Roles'),
-            _DrawerItem(icon: Icons.settings_rounded, title: 'Settings'),
-            const Spacer(),
-            const Padding(
-              padding: EdgeInsets.all(16),
-              child: Text('Dogar POS • Foundation 0.1.0', style: TextStyle(color: Colors.black38, fontSize: 11)),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _DrawerItem extends StatelessWidget {
-  const _DrawerItem({required this.icon, required this.title});
-  final IconData icon;
-  final String title;
-
-  @override
-  Widget build(BuildContext context) => ListTile(
-        leading: Icon(icon, color: const Color(0xFFC62828)),
-        title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
-        onTap: () {
-          Navigator.pop(context);
-          _showMessage(context, '$title module is not connected yet.');
-        },
-      );
-}
-
-class _SectionHeading extends StatelessWidget {
-  const _SectionHeading({required this.title, required this.subtitle});
-  final String title;
-  final String subtitle;
-
-  @override
-  Widget build(BuildContext context) => Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(title, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 12, letterSpacing: 1.1, color: Color(0xFF333333))),
-          const SizedBox(height: 3),
-          Text(subtitle, style: const TextStyle(fontSize: 12, color: Colors.black54)),
-        ],
-      );
-}
-
-class _ActionTile extends StatelessWidget {
-  const _ActionTile({required this.icon, required this.title, required this.detail, required this.onTap});
-  final IconData icon;
-  final String title;
-  final String detail;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) => Material(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(18),
-          onTap: onTap,
-          child: Container(
-            padding: const EdgeInsets.all(15),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(18),
-              border: Border.all(color: const Color(0xFFECEDEF)),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(9),
-                  decoration: BoxDecoration(color: const Color(0xFFFFEEEE), borderRadius: BorderRadius.circular(12)),
-                  child: Icon(icon, color: const Color(0xFFC62828), size: 22),
-                ),
-                const Spacer(),
-                Text(title, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14)),
-                const SizedBox(height: 3),
-                Text(detail, style: const TextStyle(fontSize: 10, color: Colors.black54), maxLines: 1, overflow: TextOverflow.ellipsis),
-              ],
-            ),
-          ),
-        ),
-      );
-}
-
-class _ManagementTile extends StatelessWidget {
-  const _ManagementTile({required this.icon, required this.title, required this.subtitle, required this.onTap});
-  final IconData icon;
-  final String title;
-  final String subtitle;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) => Card(
-        margin: const EdgeInsets.only(bottom: 9),
-        child: ListTile(
-          contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
-          leading: Container(
-            padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(color: const Color(0xFFFFEEEE), borderRadius: BorderRadius.circular(12)),
-            child: Icon(icon, color: const Color(0xFFC62828)),
-          ),
-          title: Text(title, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
-          subtitle: Text(subtitle, style: const TextStyle(fontSize: 11)),
-          trailing: const Icon(Icons.chevron_right_rounded, color: Colors.black45),
-          onTap: onTap,
-        ),
-      );
-}
-
-void _showMessage(BuildContext context, String message) {
-  ScaffoldMessenger.of(context)
-    ..hideCurrentSnackBar()
-    ..showSnackBar(SnackBar(content: Text(message), behavior: SnackBarBehavior.floating));
-}
+void main()=>runApp(const DogarApp());
+const red=Color(0xFFC62828);
+const halls=['Ground Floor','Basement Hall','Rooftop','Outdoor Seating'];
+const menu=[('Chicken Sajji',1250.0),('Half Sajji',700.0),('Chicken Karahi',1800.0),('Mutton Karahi',3200.0),('Seekh Kabab',350.0),('Chicken Tikka',450.0),('Roghni Naan',80.0),('Cold Drink',100.0),('Raita',120.0)];
+class PosOrder { PosOrder(this.no,this.type,this.hall,this.table,this.served,this.items,this.total); final int no; final String type,hall,table,served; final Map<String,int> items; final double total; }
+class DogarApp extends StatelessWidget { const DogarApp({super.key}); @override Widget build(BuildContext c)=>MaterialApp(title:'Dogar Foods & Sajji POS',debugShowCheckedModeBanner:false,theme:ThemeData(useMaterial3:true,colorScheme:ColorScheme.fromSeed(seedColor:red,primary:red),scaffoldBackgroundColor:const Color(0xFFF7F7F8)),home:const Home());}
+class Home extends StatefulWidget { const Home({super.key}); @override State<Home> createState()=>_HomeState(); }
+class _HomeState extends State<Home> {
+ final orders=<PosOrder>[]; int next=1001;
+ void go(Widget p)=>Navigator.push(context,MaterialPageRoute(builder:(_)=>p));
+ void save(PosOrder o)=>setState((){orders.insert(0,o);next++;});
+ @override Widget build(BuildContext c)=>Scaffold(appBar:AppBar(title:const Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text('DOGAR FOODS & SAJJI',style:TextStyle(fontWeight:FontWeight.w900,fontSize:15)),Text('POINT OF SALE',style:TextStyle(fontSize:10,letterSpacing:1.5))]),),
+ drawer:Drawer(child:ListView(children:[DrawerHeader(decoration:const BoxDecoration(color:red),child:const Text('DOGAR FOODS & SAJJI\nPOS CONTROL PANEL',style:TextStyle(color:Colors.white,fontWeight:FontWeight.bold,fontSize:18))),ListTile(leading:const Icon(Icons.add_shopping_cart),title:const Text('New Order'),onTap:(){Navigator.pop(c);go(NewOrder(no:next,onSave:save));}),ListTile(leading:const Icon(Icons.receipt),title:const Text('All Orders'),onTap:(){Navigator.pop(c);go(Orders(orders:orders));}),ListTile(leading:const Icon(Icons.soup_kitchen),title:const Text('Kitchen KOT'),onTap:(){Navigator.pop(c);go(Kitchen(orders:orders));})])),
+ body:ListView(padding:const EdgeInsets.all(16),children:[
+ Container(padding:const EdgeInsets.all(20),decoration:BoxDecoration(color:red,borderRadius:BorderRadius.circular(20)),child:const Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text('WELCOME BACK',style:TextStyle(color:Colors.white70,letterSpacing:1.5)),SizedBox(height:8),Text('Restaurant Dashboard',style:TextStyle(color:Colors.white,fontSize:23,fontWeight:FontWeight.w900)),Text('Orders • Kitchen • Billing • Service',style:TextStyle(color:Colors.white70))])),
+ const SizedBox(height:15),Row(children:[Expanded(child:stat('TODAY ORDERS','${orders.length}',Icons.receipt)),const SizedBox(width:10),Expanded(child:stat('TOTAL SALES','Rs ${orders.fold<double>(0,(s,o)=>s+o.total).toStringAsFixed(0)}',Icons.payments))]),
+ const SizedBox(height:20),const Text('QUICK ACTIONS',style:TextStyle(fontWeight:FontWeight.w900,letterSpacing:1)),const SizedBox(height:10),
+ GridView.count(shrinkWrap:true,physics:const NeverScrollableScrollPhysics(),crossAxisCount:2,crossAxisSpacing:12,mainAxisSpacing:12,childAspectRatio:1.45,children:[
+ tile(Icons.add_shopping_cart,'New Order','Create full bill',()=>go(NewOrder(no:next,onSave:save))),
+ tile(Icons.receipt_long,'Orders','Saved orders',()=>go(Orders(orders:orders))),
+ tile(Icons.soup_kitchen,'Kitchen KOT','Kitchen tickets',()=>go(Kitchen(orders:orders))),
+ tile(Icons.table_restaurant,'Halls & Tables','Floor / table list',()=>go(const Halls())),
+ ]),
+ const SizedBox(height:18),const Text('MANAGEMENT',style:TextStyle(fontWeight:FontWeight.w900)),const Card(child:ListTile(leading:Icon(Icons.print,color:red),title:Text('Printer Setup'),subtitle:Text('Bluetooth / Wi-Fi / LAN integration pending'))),const Card(child:ListTile(leading:Icon(Icons.cloud_sync,color:red),title:Text('Cloud Sync & Staff Login'),subtitle:Text('Firebase multi-device connection pending'))),
+ ]));}
+Widget stat(String a,String b,IconData i)=>Container(padding:const EdgeInsets.all(14),decoration:BoxDecoration(color:Colors.white,borderRadius:BorderRadius.circular(15),border:Border.all(color:Colors.black12)),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Icon(i,color:red),Text(b,style:const TextStyle(fontWeight:FontWeight.w900,fontSize:19)),Text(a,style:const TextStyle(fontSize:9,color:Colors.black54))]));
+Widget tile(IconData i,String t,String s,VoidCallback f)=>Card(child:InkWell(onTap:f,borderRadius:BorderRadius.circular(16),child:Padding(padding:const EdgeInsets.all(15),child:Column(crossAxisAlignment:CrossAxisAlignment.start,mainAxisAlignment:MainAxisAlignment.center,children:[Icon(i,color:red,size:27),const Spacer(),Text(t,style:const TextStyle(fontWeight:FontWeight.w800)),Text(s,style:const TextStyle(fontSize:10,color:Colors.black54))]))));
+class NewOrder extends StatefulWidget { const NewOrder({super.key,required this.no,required this.onSave}); final int no; final ValueChanged<PosOrder> onSave; @override State<NewOrder> createState()=>_NewOrderState();}
+class _NewOrderState extends State<NewOrder>{
+ String type='Dine-in',hall=halls[0],table='Table 1'; final served=TextEditingController(); final cart=<String,int>{};
+ double get total=>cart.entries.fold(0,(s,e)=>s+menu.firstWhere((m)=>m.$1==e.key).$2*e.value);
+ void qty(String n,int d)=>setState((){final v=(cart[n]??0)+d;if(v<=0){cart.remove(n);}else{cart[n]=v;}});
+ @override void dispose(){served.dispose();super.dispose();}
+ @override Widget build(BuildContext c)=>Scaffold(appBar:AppBar(title:Text('New Order #${widget.no}')),body:ListView(padding:const EdgeInsets.all(14),children:[
+ const Text('ORDER DETAILS',style:TextStyle(fontWeight:FontWeight.w900)),const SizedBox(height:9),
+ DropdownButtonFormField(value:type,decoration:const InputDecoration(labelText:'Order Type',border:OutlineInputBorder()),items:['Dine-in','Takeaway','Delivery','Online'].map((x)=>DropdownMenuItem(value:x,child:Text(x))).toList(),onChanged:(v)=>setState(()=>type=v!)),
+ if(type=='Dine-in')...[
+ const SizedBox(height:9),DropdownButtonFormField(value:hall,decoration:const InputDecoration(labelText:'Hall / Floor',border:OutlineInputBorder()),items:halls.map((x)=>DropdownMenuItem(value:x,child:Text(x))).toList(),onChanged:(v)=>setState(()=>hall=v!)),
+ const SizedBox(height:9),DropdownButtonFormField(value:table,decoration:const InputDecoration(labelText:'Table',border:OutlineInputBorder()),items:List.generate(20,(i)=>'Table ${i+1}').map((x)=>DropdownMenuItem(value:x,child:Text(x))).toList(),onChanged:(v)=>setState(()=>table=v!)),
+ ],
+ const SizedBox(height:9),TextField(controller:served,decoration:const InputDecoration(labelText:'Served By (Order Taker Name)',border:OutlineInputBorder(),prefixIcon:Icon(Icons.person))),
+ const SizedBox(height:18),const Text('MENU ITEMS',style:TextStyle(fontWeight:FontWeight.w900)),
+ ...menu.map((m)=>Card(child:ListTile(title:Text(m.$1,style:const TextStyle(fontWeight:FontWeight.bold)),subtitle:Text('Rs ${m.$2.toStringAsFixed(0)}'),trailing:Row(mainAxisSize:MainAxisSize.min,children:[IconButton(onPressed:()=>qty(m.$1,-1),icon:const Icon(Icons.remove_circle_outline)),Text('${cart[m.$1]??0}'),IconButton(onPressed:()=>qty(m.$1,1),icon:const Icon(Icons.add_circle,color:red))])))),
+ Card(color:const Color(0xFFFFEEEE),child:Padding(padding:const EdgeInsets.all(14),child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[const Text('BILL SUMMARY',style:TextStyle(fontWeight:FontWeight.w900)),...cart.entries.map((e){final p=menu.firstWhere((m)=>m.$1==e.key).$2;return Row(children:[Expanded(child:Text('${e.key} × ${e.value}')),Text('Rs ${(p*e.value).toStringAsFixed(0)}')]);}),const Divider(),Text('GRAND TOTAL: Rs ${total.toStringAsFixed(0)}',style:const TextStyle(fontWeight:FontWeight.w900,fontSize:19,color:red))]))),
+ const SizedBox(height:10),FilledButton.icon(onPressed:cart.isEmpty||served.text.trim().isEmpty?null:(){widget.onSave(PosOrder(widget.no,type,type=='Dine-in'?hall:'—',type=='Dine-in'?table:'—',served.text.trim(),Map.of(cart),total));Navigator.pop(c);},icon:const Icon(Icons.check),label:const Padding(padding:EdgeInsets.all(13),child:Text('SAVE ORDER & GENERATE BILL')))
+ ]));}
+class Orders extends StatelessWidget { const Orders({super.key,required this.orders}); final List<PosOrder> orders; @override Widget build(BuildContext c)=>Scaffold(appBar:AppBar(title:const Text('All Orders')),body:orders.isEmpty?const Center(child:Text('No orders yet.')):ListView(children:orders.map((o)=>Card(child:ListTile(isThreeLine:true,title:Text('#${o.no} • ${o.type} • Rs ${o.total.toStringAsFixed(0)}'),subtitle:Text('Served By: ${o.served}\n${o.hall} / ${o.table}'),trailing:const Icon(Icons.chevron_right),onTap:()=>Navigator.push(c,MaterialPageRoute(builder:(_)=>Bill(o))))).toList()));}
+class Bill extends StatelessWidget { const Bill(this.o,{super.key}); final PosOrder o; @override Widget build(BuildContext c)=>Scaffold(appBar:AppBar(title:Text('Customer Bill #${o.no}'),actions:[IconButton(onPressed:()=>ScaffoldMessenger.of(c).showSnackBar(const SnackBar(content:Text('Printer support is the next integration.'))),icon:const Icon(Icons.print))]),body:ListView(padding:const EdgeInsets.all(20),children:[const Center(child:Text('DOGAR FOODS & SAJJI',style:TextStyle(fontSize:20,fontWeight:FontWeight.w900))),const Center(child:Text('CUSTOMER RECEIPT')),const Divider(height:28),Text('Order: #${o.no}\nType: ${o.type}\nHall: ${o.hall}\nTable: ${o.table}\nServed By: ${o.served}'),const Divider(),...o.items.entries.map((e){final p=menu.firstWhere((m)=>m.$1==e.key).$2;return Row(children:[Expanded(child:Text('${e.key} × ${e.value}')),Text('Rs ${(p*e.value).toStringAsFixed(0)}')]);}),const Divider(),Text('TOTAL: Rs ${o.total.toStringAsFixed(0)}',style:const TextStyle(fontSize:20,fontWeight:FontWeight.w900,color:red)),const SizedBox(height:20),const Center(child:Text('Thank you!'))]));}
+class Kitchen extends StatelessWidget { const Kitchen({super.key,required this.orders}); final List<PosOrder> orders; @override Widget build(BuildContext c)=>Scaffold(appBar:AppBar(title:const Text('Kitchen KOT Queue')),body:orders.isEmpty?const Center(child:Text('No kitchen tickets yet.')):ListView(children:orders.map((o)=>Card(child:Padding(padding:const EdgeInsets.all(14),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text('KOT #${o.no} • ${o.type}',style:const TextStyle(color:red,fontSize:18,fontWeight:FontWeight.w900)),Text('${o.hall} / ${o.table} • Served By: ${o.served}'),const Divider(),...o.items.entries.map((e)=>Text('${e.value} × ${e.key}',style:const TextStyle(fontSize:16,fontWeight:FontWeight.bold)))])))).toList()));}
+class Halls extends StatelessWidget { const Halls({super.key}); @override Widget build(BuildContext c)=>Scaffold(appBar:AppBar(title:const Text('Halls & Tables')),body:ListView(children:halls.map((h)=>ListTile(leading:const Icon(Icons.table_restaurant,color:red),title:Text(h),subtitle:const Text('20 sample tables'))).toList()));}
