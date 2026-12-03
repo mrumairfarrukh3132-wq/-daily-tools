@@ -141,7 +141,43 @@ class _RestaurantSettingsPageState extends State<RestaurantSettingsPage> {
   final address=TextEditingController(text:'Lahore, Pakistan');
   final phone=TextEditingController();
   final tax=TextEditingController(text:'0');
-  String currency='PKR (Rs)';
+  String currency='PKR — Pakistani Rupee (Rs)';
+  final List<String> currencies = [
+    'PKR — Pakistani Rupee (Rs)', 'USD — US Dollar (\$)', 'EUR — Euro (€)',
+    'GBP — British Pound (£)', 'AED — UAE Dirham (د.إ)', 'SAR — Saudi Riyal (﷼)',
+    'QAR — Qatari Riyal (ر.ق)', 'KWD — Kuwaiti Dinar (د.ك)', 'BHD — Bahraini Dinar (د.ب)',
+    'OMR — Omani Rial (ر.ع.)', 'INR — Indian Rupee (₹)', 'BDT — Bangladeshi Taka (৳)',
+    'CNY — Chinese Yuan (¥)', 'JPY — Japanese Yen (¥)', 'TRY — Turkish Lira (₺)',
+    'CAD — Canadian Dollar (C\$)', 'AUD — Australian Dollar (A\$)', 'NZD — New Zealand Dollar (NZ\$)',
+    'CHF — Swiss Franc (CHF)', 'SGD — Singapore Dollar (S\$)', 'MYR — Malaysian Ringgit (RM)',
+    'IDR — Indonesian Rupiah (Rp)', 'THB — Thai Baht (฿)', 'LKR — Sri Lankan Rupee (රු)',
+    'NPR — Nepalese Rupee (रु)', 'AFN — Afghan Afghani (؋)', 'IRR — Iranian Rial (﷼)',
+    'RUB — Russian Ruble (₽)', 'UAH — Ukrainian Hryvnia (₴)', 'ZAR — South African Rand (R)',
+    'NGN — Nigerian Naira (₦)', 'KES — Kenyan Shilling (KSh)', 'EGP — Egyptian Pound (E£)',
+    'MAD — Moroccan Dirham (د.م.)', 'BRL — Brazilian Real (R\$)', 'MXN — Mexican Peso (\$)',
+    'ARS — Argentine Peso (\$)', 'KRW — South Korean Won (₩)', 'SEK — Swedish Krona (kr)',
+    'NOK — Norwegian Krone (kr)', 'DKK — Danish Krone (kr)', 'PLN — Polish Zloty (zł)',
+    'CZK — Czech Koruna (Kč)', 'HUF — Hungarian Forint (Ft)', 'ILS — Israeli Shekel (₪)',
+  ];
+  void addCurrency() {
+    final controller = TextEditingController();
+    showDialog(context: context, builder: (d) => AlertDialog(
+      title: const Text('Add custom currency'),
+      content: TextField(controller: controller, decoration: const InputDecoration(
+        labelText: 'Currency name, code and symbol',
+        hintText: 'e.g. BHD — Bahraini Dinar (د.ب)',
+      )),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(d), child: const Text('Cancel')),
+        FilledButton(onPressed: () {
+          final value = controller.text.trim();
+          if (value.isEmpty) return;
+          setState(() { if (!currencies.contains(value)) currencies.add(value); currency = value; });
+          Navigator.pop(d);
+        }, child: const Text('Add')),
+      ],
+    ));
+  }
   @override void dispose(){name.dispose();address.dispose();phone.dispose();tax.dispose();super.dispose();}
   @override Widget build(BuildContext context)=>Scaffold(appBar:AppBar(title:const Text('Restaurant Settings')),body:ListView(padding:const EdgeInsets.all(16),children:[
     const Text('RESTAURANT PROFILE',style:TextStyle(fontWeight:FontWeight.w900)),
@@ -149,23 +185,17 @@ class _RestaurantSettingsPageState extends State<RestaurantSettingsPage> {
     TextField(controller:name,decoration:const InputDecoration(labelText:'Restaurant name',border:OutlineInputBorder())),
     const SizedBox(height:10),TextField(controller:address,decoration:const InputDecoration(labelText:'Address',border:OutlineInputBorder())),
     const SizedBox(height:10),TextField(controller:phone,keyboardType:TextInputType.phone,decoration:const InputDecoration(labelText:'Phone / WhatsApp',border:OutlineInputBorder())),
-    DropdownButtonFormField<String>(
-      initialValue: currency,
-      decoration: const InputDecoration(
-        labelText: 'Currency',
-        border: OutlineInputBorder(),
-      ),
-      items: const <DropdownMenuItem<String>>[
-        DropdownMenuItem<String>(value: 'PKR (Rs)', child: Text('PKR (Rs)')),
-        DropdownMenuItem<String>(value: 'USD (\$)', child: Text('USD (\$)')),
-        DropdownMenuItem<String>(value: 'AED (د.إ)', child: Text('AED (د.إ)')),
-      ],
-      onChanged: (String? value) {
-        if (value != null) {
-          setState(() => currency = value);
-        }
-      },
-    ),
+    Row(children: [
+      Expanded(child: DropdownButtonFormField<String>(
+        initialValue: currency,
+        isExpanded: true,
+        decoration: const InputDecoration(labelText: 'Currency', border: OutlineInputBorder()),
+        items: currencies.map((c) => DropdownMenuItem<String>(value: c, child: Text(c, overflow: TextOverflow.ellipsis))).toList(),
+        onChanged: (String? value) { if (value != null) setState(() => currency = value); },
+      )),
+      const SizedBox(width: 8),
+      IconButton.filled(onPressed: addCurrency, icon: const Icon(Icons.add), tooltip: 'Add currency'),
+    ]),
     const SizedBox(height:10),TextField(controller:tax,keyboardType:const TextInputType.numberWithOptions(decimal:true),decoration:const InputDecoration(labelText:'Tax percentage',border:OutlineInputBorder())),
     const SizedBox(height:16),FilledButton.icon(onPressed:(){final t=double.tryParse(tax.text);if(name.text.trim().isEmpty||t==null||t<0||t>100){ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Please check restaurant name and tax percentage.')));return;}ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Settings changed on this screen. Permanent saving will be enabled with database setup.')));},icon:const Icon(Icons.save),label:const Text('Save Settings')),
     const Card(child:ListTile(leading:Icon(Icons.print,color:posRed),title:Text('Printer profiles'),subtitle:Text('Kitchen and customer printer routing is pending hardware integration.'))),
