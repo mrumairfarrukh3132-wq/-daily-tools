@@ -45,7 +45,31 @@ class _NewOrderState extends State<NewOrder>{
  Card(color:const Color(0xFFFFEEEE),child:Padding(padding:const EdgeInsets.all(14),child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[const Text('BILL SUMMARY',style:TextStyle(fontWeight:FontWeight.w900)),...cart.entries.map((e){final p=menu.firstWhere((m)=>m.$1==e.key).$2;return Row(children:[Expanded(child:Text('${e.key} × ${e.value}')),Text('Rs ${(p*e.value).toStringAsFixed(0)}')]);}),const Divider(),Text('GRAND TOTAL: Rs ${total.toStringAsFixed(0)}',style:const TextStyle(fontWeight:FontWeight.w900,fontSize:19,color:red))]))),
  const SizedBox(height:10),FilledButton.icon(onPressed:cart.isEmpty||served.text.trim().isEmpty?null:(){widget.onSave(PosOrder(widget.no,type,type=='Dine-in'?hall:'—',type=='Dine-in'?table:'—',served.text.trim(),Map.of(cart),total));Navigator.pop(c);},icon:const Icon(Icons.check),label:const Padding(padding:EdgeInsets.all(13),child:Text('SAVE ORDER & GENERATE BILL')))
  ]));}
-class Orders extends StatelessWidget { const Orders({super.key,required this.orders}); final List<PosOrder> orders; @override Widget build(BuildContext c)=>Scaffold(appBar:AppBar(title:const Text('All Orders')),body:orders.isEmpty?const Center(child:Text('No orders yet.')):ListView(children:orders.map((o)=>Card(child:ListTile(isThreeLine:true,title:Text('#${o.no} • ${o.type} • Rs ${o.total.toStringAsFixed(0)}'),subtitle:Text('Served By: ${o.served}\n${o.hall} / ${o.table}'),trailing:const Icon(Icons.chevron_right),onTap:()=>Navigator.push(c,MaterialPageRoute(builder:(_)=>Bill(o))))).toList()));}
+class Orders extends StatelessWidget {
+  const Orders({super.key, required this.orders});
+  final List<PosOrder> orders;
+  @override
+  Widget build(BuildContext c) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('All Orders')),
+      body: orders.isEmpty
+          ? const Center(child: Text('No orders yet.'))
+          : ListView(
+              children: orders.map((o) {
+                return Card(
+                  child: ListTile(
+                    isThreeLine: true,
+                    title: Text('#${o.no} • ${o.type} • Rs ${o.total.toStringAsFixed(0)}'),
+                    subtitle: Text('Served By: ${o.served}\n${o.hall} / ${o.table}'),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => Navigator.push(c, MaterialPageRoute(builder: (_) => Bill(o))),
+                  ),
+                );
+              }).toList(),
+            ),
+    );
+  }
+}
 class Bill extends StatelessWidget { const Bill(this.o,{super.key}); final PosOrder o; @override Widget build(BuildContext c)=>Scaffold(appBar:AppBar(title:Text('Customer Bill #${o.no}'),actions:[IconButton(onPressed:()=>ScaffoldMessenger.of(c).showSnackBar(const SnackBar(content:Text('Printer support is the next integration.'))),icon:const Icon(Icons.print))]),body:ListView(padding:const EdgeInsets.all(20),children:[const Center(child:Text('DOGAR FOODS & SAJJI',style:TextStyle(fontSize:20,fontWeight:FontWeight.w900))),const Center(child:Text('CUSTOMER RECEIPT')),const Divider(height:28),Text('Order: #${o.no}\nType: ${o.type}\nHall: ${o.hall}\nTable: ${o.table}\nServed By: ${o.served}'),const Divider(),...o.items.entries.map((e){final p=menu.firstWhere((m)=>m.$1==e.key).$2;return Row(children:[Expanded(child:Text('${e.key} × ${e.value}')),Text('Rs ${(p*e.value).toStringAsFixed(0)}')]);}),const Divider(),Text('TOTAL: Rs ${o.total.toStringAsFixed(0)}',style:const TextStyle(fontSize:20,fontWeight:FontWeight.w900,color:red)),const SizedBox(height:20),const Center(child:Text('Thank you!'))]));}
 class Kitchen extends StatelessWidget { const Kitchen({super.key,required this.orders}); final List<PosOrder> orders; @override Widget build(BuildContext c)=>Scaffold(appBar:AppBar(title:const Text('Kitchen KOT Queue')),body:orders.isEmpty?const Center(child:Text('No kitchen tickets yet.')):ListView(children:orders.map((o)=>Card(child:Padding(padding:const EdgeInsets.all(14),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text('KOT #${o.no} • ${o.type}',style:const TextStyle(color:red,fontSize:18,fontWeight:FontWeight.w900)),Text('${o.hall} / ${o.table} • Served By: ${o.served}'),const Divider(),...o.items.entries.map((e)=>Text('${e.value} × ${e.key}',style:const TextStyle(fontSize:16,fontWeight:FontWeight.bold)))])))).toList()));}
 class Halls extends StatelessWidget { const Halls({super.key}); @override Widget build(BuildContext c)=>Scaffold(appBar:AppBar(title:const Text('Halls & Tables')),body:ListView(children:halls.map((h)=>ListTile(leading:const Icon(Icons.table_restaurant,color:red),title:Text(h),subtitle:const Text('20 sample tables'))).toList()));}
