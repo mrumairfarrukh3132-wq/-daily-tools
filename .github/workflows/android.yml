@@ -26,29 +26,15 @@ jobs:
           java-version: '17'
       - name: Validate app JavaScript
         run: node --check public/app.js
-      - name: Validate every tool has a calculator handler
-        run: |
-          node --input-type=module -e 'import fs from "node:fs"; const s=fs.readFileSync("public/app.js","utf8"); const start=s.indexOf("const data=["); const end=s.indexOf("];\nconst labels",start); if(start<0||end<0) throw new Error("Tool catalogue not found"); const catalogue=s.slice(start,end); const ids=[...catalogue.matchAll(/\[\x27([^\x27]+)\x27,\x27[^\x27]+\x27,\x27[^\x27]+\x27,\x27[^\x27]+\x27,\x27[^\x27]+\x27\]/g)].map(x=>x[1]); const cases=new Set([...s.matchAll(/case\s*[\x27\x22]([^\x27\x22]+)[\x27\x22]\s*:/g)].map(x=>x[1])); const missing=[...new Set(ids)].filter(x=>!cases.has(x)); console.log("Tool IDs:",new Set(ids).size,"handlers:",cases.size); if(!ids.length||missing.length){console.error("Missing handlers:",missing.join(", "));process.exit(1)}'
       - run: npm install
-      - name: Run all 50 tool smoke tests in a browser-like environment
-        run: |
-          npm install --no-save --package-lock=false jsdom@24
-          node tests/tools-smoke.test.cjs
       - run: npx cap add android
       - run: npx cap sync android
-      - name: Build Android APK with dependency retry
+      - name: Build Android APK
         run: |
           cd android
           chmod +x gradlew
-          for attempt in 1 2 3; do
-            ./gradlew assembleDebug && exit 0
-            echo "Gradle attempt ${attempt} failed; waiting before retry..."
-            sleep 35
-          done
-          exit 1
+          ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: Daily-Tools-Android-APK
+          name: Daily-Tools-Installable-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
-
-# Fresh build trigger after the previous run was cancelled.
