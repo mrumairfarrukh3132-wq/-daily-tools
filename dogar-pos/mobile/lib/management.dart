@@ -1,0 +1,118 @@
+import 'package:flutter/material.dart';
+
+const posRed = Color(0xFFC62828);
+
+class MenuManagementPage extends StatefulWidget {
+  const MenuManagementPage({super.key});
+  @override State<MenuManagementPage> createState() => _MenuManagementPageState();
+}
+class _MenuManagementPageState extends State<MenuManagementPage> {
+  final items = <Map<String, dynamic>>[
+    {'name':'Chicken Sajji','price':1250.0,'category':'Sajji','active':true},
+    {'name':'Half Sajji','price':700.0,'category':'Sajji','active':true},
+    {'name':'Chicken Karahi','price':1800.0,'category':'Karahi','active':true},
+    {'name':'Mutton Karahi','price':3200.0,'category':'Karahi','active':true},
+    {'name':'Seekh Kabab','price':350.0,'category':'BBQ','active':true},
+    {'name':'Chicken Tikka','price':450.0,'category':'BBQ','active':true},
+    {'name':'Roghni Naan','price':80.0,'category':'Bread','active':true},
+  ];
+  void edit([int? index]) {
+    final item = index == null ? null : items[index];
+    final name = TextEditingController(text: item?['name'] ?? '');
+    final price = TextEditingController(text: item?['price']?.toString() ?? '');
+    final category = TextEditingController(text: item?['category'] ?? '');
+    showDialog(context: context, builder: (d) => AlertDialog(
+      title: Text(item == null ? 'Add menu item' : 'Edit menu item'),
+      content: Column(mainAxisSize: MainAxisSize.min, children: [
+        TextField(controller:name, decoration:const InputDecoration(labelText:'Item name')),
+        TextField(controller:price, keyboardType:const TextInputType.numberWithOptions(decimal:true), decoration:const InputDecoration(labelText:'Price (Rs)')),
+        TextField(controller:category, decoration:const InputDecoration(labelText:'Category')),
+      ]),
+      actions: [
+        TextButton(onPressed:()=>Navigator.pop(d), child:const Text('Cancel')),
+        FilledButton(onPressed:(){
+          final p=double.tryParse(price.text.trim());
+          if(name.text.trim().isEmpty || p==null || p<0 || category.text.trim().isEmpty) return;
+          setState(() {
+            final value={'name':name.text.trim(),'price':p,'category':category.text.trim(),'active':true};
+            if(index==null){items.add(value);}else{items[index]=value;}
+          });
+          Navigator.pop(d);
+        }, child:const Text('Save')),
+      ],
+    ));
+  }
+  @override Widget build(BuildContext context)=>Scaffold(
+    appBar:AppBar(title:const Text('Menu & Prices'),actions:[IconButton(onPressed:()=>edit(),icon:const Icon(Icons.add))]),
+    floatingActionButton:FloatingActionButton.extended(onPressed:()=>edit(),backgroundColor:posRed,foregroundColor:Colors.white,icon:const Icon(Icons.add),label:const Text('Add Item')),
+    body:ListView(children:items.asMap().entries.map((e){
+      final x=e.value;
+      return Card(child:ListTile(title:Text(x['name'],style:const TextStyle(fontWeight:FontWeight.bold)),subtitle:Text('${x['category']} • Rs ${(x['price'] as double).toStringAsFixed(0)}'),leading:const Icon(Icons.restaurant_menu,color:posRed),trailing:PopupMenuButton<String>(onSelected:(v){if(v=='edit')edit(e.key);if(v=='delete')setState(()=>items.removeAt(e.key));},itemBuilder:(_)=>const [PopupMenuItem(value:'edit',child:Text('Edit')),PopupMenuItem(value:'delete',child:Text('Delete'))])));
+    }).toList()),
+  );
+}
+
+class StaffManagementPage extends StatefulWidget {
+  const StaffManagementPage({super.key});
+  @override State<StaffManagementPage> createState()=>_StaffManagementPageState();
+}
+class _StaffManagementPageState extends State<StaffManagementPage> {
+  final staff=<Map<String,String>>[
+    {'name':'Owner','role':'Owner','email':'umairfarrukh3132@gmail.com'},
+    {'name':'Manager','role':'Manager','email':'manager@example.com'},
+    {'name':'Cashier','role':'Cashier','email':'cashier@example.com'},
+    {'name':'Kitchen','role':'Kitchen','email':'kitchen@example.com'},
+  ];
+  void addStaff(){
+    final name=TextEditingController(),email=TextEditingController();
+    String role='Order Taker';
+    showDialog(context:context,builder:(d)=>StatefulBuilder(builder:(d,setD)=>AlertDialog(
+      title:const Text('Add staff member'),
+      content:Column(mainAxisSize:MainAxisSize.min,children:[
+        TextField(controller:name,decoration:const InputDecoration(labelText:'Full name')),
+        TextField(controller:email,keyboardType:TextInputType.emailAddress,decoration:const InputDecoration(labelText:'Email')),
+        DropdownButtonFormField<String>(initialValue:role,decoration:const InputDecoration(labelText:'Role'),items:['Manager','Cashier','Order Taker','Kitchen'].map((r)=>DropdownMenuItem(value:r,child:Text(r))).toList(),onChanged:(v)=>setD(()=>role=v??role)),
+      ]),
+      actions:[TextButton(onPressed:()=>Navigator.pop(d),child:const Text('Cancel')),FilledButton(onPressed:(){if(name.text.trim().isEmpty||!email.text.contains('@'))return;setState(()=>staff.add({'name':name.text.trim(),'email':email.text.trim(),'role':role}));Navigator.pop(d);},child:const Text('Add'))],
+    )));
+  }
+  @override Widget build(BuildContext context)=>Scaffold(appBar:AppBar(title:const Text('Staff & Roles'),actions:[IconButton(onPressed:addStaff,icon:const Icon(Icons.person_add))]),floatingActionButton:FloatingActionButton.extended(onPressed:addStaff,backgroundColor:posRed,foregroundColor:Colors.white,icon:const Icon(Icons.person_add),label:const Text('Add Staff')),body:ListView(children:staff.map((s)=>Card(child:ListTile(leading:CircleAvatar(backgroundColor:posRed,child:Text(s['name']![0].toUpperCase(),style:const TextStyle(color:Colors.white))),title:Text(s['name']!,style:const TextStyle(fontWeight:FontWeight.bold)),subtitle:Text('${s['email']}\nRole: ${s['role']}'),isThreeLine:true,trailing:s['role']=='Owner'?const Icon(Icons.verified,color:posRed):PopupMenuButton<String>(onSelected:(v){if(v=='remove')setState(()=>staff.remove(s));if(v.startsWith('role:'))setState(()=>s['role']=v.substring(5));},itemBuilder:(_)=>['Manager','Cashier','Order Taker','Kitchen'].map((r)=>PopupMenuItem(value:'role:$r',child:Text('Set $r'))).toList()..add(const PopupMenuItem(value:'remove',child:Text('Remove')))))).toList()));
+}
+
+class ReportsPage extends StatelessWidget {
+  const ReportsPage({super.key, this.orderCount=0, this.sales=0});
+  final int orderCount;
+  final double sales;
+  @override Widget build(BuildContext context)=>Scaffold(appBar:AppBar(title:const Text('Sales Reports')),body:ListView(padding:const EdgeInsets.all(16),children:[
+    _reportCard('Orders recorded',orderCount.toString(),Icons.receipt_long),
+    _reportCard('Gross sales','Rs ${sales.toStringAsFixed(0)}',Icons.payments),
+    _reportCard('Average order','Rs ${(orderCount==0?0:sales/orderCount).toStringAsFixed(0)}',Icons.analytics),
+    const Card(child:ListTile(leading:Icon(Icons.info_outline,color:posRed),title:Text('Report range'),subtitle:Text('These totals cover the orders currently loaded on this device. Cloud-wide daily/monthly reports will be available after Firebase sync is connected.'))),
+  ]));
+}
+Widget _reportCard(String title,String value,IconData icon)=>Card(child:ListTile(leading:Icon(icon,color:posRed,size:30),title:Text(title),trailing:Text(value,style:const TextStyle(fontWeight:FontWeight.w900,fontSize:18))));
+
+class RestaurantSettingsPage extends StatefulWidget {
+  const RestaurantSettingsPage({super.key});
+  @override State<RestaurantSettingsPage> createState()=>_RestaurantSettingsPageState();
+}
+class _RestaurantSettingsPageState extends State<RestaurantSettingsPage> {
+  final name=TextEditingController(text:'Dogar Foods & Sajji');
+  final address=TextEditingController(text:'Lahore, Pakistan');
+  final phone=TextEditingController();
+  final tax=TextEditingController(text:'0');
+  String currency='PKR (Rs)';
+  @override void dispose(){name.dispose();address.dispose();phone.dispose();tax.dispose();super.dispose();}
+  @override Widget build(BuildContext context)=>Scaffold(appBar:AppBar(title:const Text('Restaurant Settings')),body:ListView(padding:const EdgeInsets.all(16),children:[
+    const Text('RESTAURANT PROFILE',style:TextStyle(fontWeight:FontWeight.w900)),
+    const SizedBox(height:10),
+    TextField(controller:name,decoration:const InputDecoration(labelText:'Restaurant name',border:OutlineInputBorder())),
+    const SizedBox(height:10),TextField(controller:address,decoration:const InputDecoration(labelText:'Address',border:OutlineInputBorder())),
+    const SizedBox(height:10),TextField(controller:phone,keyboardType:TextInputType.phone,decoration:const InputDecoration(labelText:'Phone / WhatsApp',border:OutlineInputBorder())),
+    const SizedBox(height:10),DropdownButtonFormField<String>(initialValue:currency,decoration:const InputDecoration(labelText:'Currency',border:OutlineInputBorder()),items:['PKR (Rs)','USD ($)','AED (د.إ)'].map((x)=>DropdownMenuItem(value:x,child:Text(x))).toList(),onChanged:(v)=>setState(()=>currency=v??currency)),
+    const SizedBox(height:10),TextField(controller:tax,keyboardType:const TextInputType.numberWithOptions(decimal:true),decoration:const InputDecoration(labelText:'Tax percentage',border:OutlineInputBorder())),
+    const SizedBox(height:16),FilledButton.icon(onPressed:(){final t=double.tryParse(tax.text);if(name.text.trim().isEmpty||t==null||t<0||t>100){ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Please check restaurant name and tax percentage.')));return;}ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Settings changed on this screen. Permanent saving will be enabled with database setup.')));},icon:const Icon(Icons.save),label:const Text('Save Settings')),
+    const Card(child:ListTile(leading:Icon(Icons.print,color:posRed),title:Text('Printer profiles'),subtitle:Text('Kitchen and customer printer routing is pending hardware integration.'))),
+    const Card(child:ListTile(leading:Icon(Icons.cloud_sync,color:posRed),title:Text('Cloud database'),subtitle:Text('Connects after Firebase configuration and security rules are installed.'))),
+  ]));
+}
