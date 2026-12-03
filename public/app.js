@@ -303,3 +303,6 @@ case'round':body=two('Number','Decimal places');fn=()=>{let p=Math.max(0,Math.mi
 
 /* Apply saved appearance preference on startup. */
 (function dailyToolsApplySavedTheme(){const mode=localStorage.getItem('dt-theme')||'dark';const actual=mode==='system'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):mode;document.documentElement.dataset.theme=actual;})();
+
+// Expose the fully-enhanced renderer to the native WebView startup controller.
+window.render = render;
