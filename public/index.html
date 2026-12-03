@@ -39,6 +39,31 @@ body{overflow-x:hidden}.topbar{gap:12px}.menu-btn{width:42px;height:42px;border:
 /* Integrated home banner clock: single dial, correctly anchored hands */
 .hero{gap:16px;min-height:190px}.hero-copy{flex:1;min-width:0}.hero-clock{width:clamp(108px,29vw,138px);flex:0 0 clamp(108px,29vw,138px);display:grid;place-items:center;margin-right:2px}.hero-clock-face{width:100%;border-width:4px;box-shadow:0 0 0 6px #22d3c512,0 12px 26px #0006,inset 0 0 18px #22d3c51a}.hero-clock-face:before{inset:8%}.hero-clock-face .clock-number{font-size:clamp(10px,2.6vw,13px);line-height:1;z-index:1}.hero-clock-face .n12{top:8%;left:50%;transform:translateX(-50%)}.hero-clock-face .n3{right:8%;top:50%;transform:translateY(-50%)}.hero-clock-face .n6{bottom:8%;left:50%;transform:translateX(-50%)}.hero-clock-face .n9{left:8%;top:50%;transform:translateY(-50%)}.hero-clock-face .clock-hand{left:50%;bottom:50%;transform-origin:50% 100%;margin:0}.hero-clock-face .clock-hand.hour{width:4px;height:25%}.hero-clock-face .clock-hand.minute{width:3px;height:34%}.hero-clock-face .clock-hand.second{width:2px;height:40%}.hero-clock-face .clock-pin{width:10px;height:10px}.home-clock{display:none!important}
 @media(max-width:430px){.hero{padding:19px 14px;gap:8px;min-height:170px}.hero-clock{width:clamp(100px,30vw,122px);flex-basis:clamp(100px,30vw,122px)}.hero h1{font-size:clamp(22px,6vw,29px)}.hero p{font-size:12px}.hero-pills{gap:5px;margin-top:12px}.hero-pills span{font-size:9px;padding:5px 7px}}
+
+/* Dedicated mini-app workspaces */
+.calc-workspace,.temp-workspace{display:grid;gap:16px;padding:4px 2px 14px}
+.calc-display{min-height:112px;border:1px solid var(--border);border-radius:20px;background:var(--surface);padding:18px;display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end;gap:8px;overflow:hidden}
+.calc-display small{color:var(--muted);font-size:12px}
+.calc-display output{font-size:clamp(34px,9vw,48px);font-weight:700;line-height:1.1;max-width:100%;overflow-wrap:anywhere}
+.calc-keypad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.calc-key{min-height:58px;border:1px solid var(--border);border-radius:16px;background:var(--surface);color:var(--text);font-size:21px;font-weight:650;box-shadow:0 3px 0 rgba(0,0,0,.08);cursor:pointer;transition:transform .12s,filter .12s}
+.calc-key:active{transform:scale(.95);filter:brightness(1.2)}
+.calc-key.operator-key{color:var(--accent);background:var(--surface-2,var(--surface))}
+.calc-key.equals-key{background:var(--accent);color:white;border-color:transparent}
+.calc-bottom-actions,.temp-actions{display:flex;gap:10px}
+.calc-bottom-actions>* ,.temp-actions>*{flex:1}
+.calc-history{border:1px solid var(--border);border-radius:16px;padding:14px;background:var(--surface)}
+.calc-history>b{display:block;margin-bottom:8px}
+.history-row{display:block;width:100%;padding:10px;text-align:left;border:0;border-top:1px solid var(--border);background:transparent;color:var(--text)}
+.temp-intro{display:flex;align-items:center;gap:12px;padding:15px;border-radius:18px;background:var(--surface)}
+.temp-symbol{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:var(--accent);color:white;font-size:28px;font-weight:700}
+.temp-intro b,.temp-intro small{display:block}.temp-intro small{margin-top:4px;color:var(--muted);line-height:1.4}
+.temp-field{display:grid;gap:8px;font-weight:650}
+.temp-field>div{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:16px;padding:5px 14px;background:var(--surface)}
+.temp-field input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--text);font-size:23px;padding:12px 0}
+.temp-field b{color:var(--muted);font-size:16px}
+.temp-note{color:var(--muted);font-size:12px;margin:0;text-align:center}
+@media(max-width:380px){.calc-key{min-height:52px}.calc-keypad{gap:7px}.calc-workspace,.temp-workspace{gap:12px}}
 </style></head><body>
 <div class="app">
 <header class="topbar"><button class="menu-btn" id="menuOpen" aria-label="Open menu">☰</button><div class="brand"><span class="brand-mark">✦</span><span>Daily Tools</span></div><span class="top-tag">51 TOOLS • OFFLINE</span></header>
