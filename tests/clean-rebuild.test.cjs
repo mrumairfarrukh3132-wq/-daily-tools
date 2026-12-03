@@ -100,6 +100,7 @@ const categoryIds={
  'Mathematics':['average','round']
 };
 for(const [category,expected] of Object.entries(categoryIds)){
+ d.getElementById('navHome').click();
  const chip=Array.from(d.querySelectorAll('.category-chips [data-cat]')).find(el=>el.dataset.cat===category);
  assert.ok(chip,'Missing home category button: '+category);
  chip.click();
