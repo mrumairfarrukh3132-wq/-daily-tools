@@ -72,7 +72,7 @@ if(justSolved&&(/[0-9.]/.test(k)))exprText='';
 justSolved=false;
 var token=k==='×'?'*':k==='÷'?'/':k==='−'?'-':k;
 if(/[+*\/-]/.test(token)&&(/[+*\/-]$/.test(exprText)))exprText=exprText.slice(0,-1);
-if(token==='.'&&exprText.split(/[+-*/()]/).pop().includes('.'))return;
+if(token==='.'&&exprText.split(/[+\-*\/()]/).pop().includes('.'))return;
 exprText+=token;paint()
 }
 $$('.calc-key').forEach(b=>b.onclick=()=>press(b.dataset.key));
