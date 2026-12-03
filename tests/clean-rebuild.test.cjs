@@ -8,6 +8,8 @@ const dom = new JSDOM(html,{url:'https://daily-tools.test/',runScripts:'outside-
 const w=dom.window,d=w.document;
 w.eval(source);
 d.dispatchEvent(new w.Event('DOMContentLoaded'));
+d.getElementById('startApp').click();
+d.getElementById('navAll').click();
 const ids=['calc','percent','discount','tax','profit','tip','split','emi','compound','savings','age','datediff','adddays','time','unix','length','weight','temp','area','volume','speed','data','bmi','calories','pace','fuel','trip','words','case','reverse','clean','sort','password','random','roman','base','aspect','color','grade','gpa','markup','commission','breakEven','hourly','overtime','average','duplicate','countdown','percentagechange','round'];
 assert.equal(d.querySelectorAll('[data-tool]').length,50,'Home must show all 50 tools');
 const vals={a:'10',b:'20',c:'3'};
