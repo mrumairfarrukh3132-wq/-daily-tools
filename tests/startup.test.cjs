@@ -2,7 +2,7 @@ const { JSDOM } = require('jsdom');
 const fs = require('node:fs');
 const assert = require('node:assert/strict');
 
-const html = fs.readFileSync('public/index.html', 'utf8').replace('<script src="./app.js"></script>', '');
+const html = fs.readFileSync('public/index.html', 'utf8').replace(/<script[\\s\\S]*?<\\/script>/gi, '');
 const dom = new JSDOM(html, {
   url: 'https://daily-tools.test/',
   runScripts: 'dangerously',
