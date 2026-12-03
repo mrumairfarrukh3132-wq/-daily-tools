@@ -59,6 +59,8 @@ for(const id of ids){
  const res=panel.querySelector('#toolResult');
  assert.ok(res&&!res.hidden,'No result for '+id);
  assert.ok(panel.querySelector('#resultValue').textContent.trim().length>0,'Empty result for '+id);
+ const output=panel.querySelector('#resultValue').textContent.trim();
+ assert.ok(!/Enter valid|Choose |must not|Invalid|Cannot |positive values|Check your|Marks must|Selling price must|Old value cannot/i.test(output),'Tool rejected valid smoke-test inputs for '+id+': '+output);
  d.querySelector('#toolClose').click();
 }
 assert.equal(d.querySelectorAll('[data-tool]').length,50);
