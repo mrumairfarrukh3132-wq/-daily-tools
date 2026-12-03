@@ -157,7 +157,7 @@ class _RestaurantSettingsPageState extends State<RestaurantSettingsPage> {
       ),
       items: const <DropdownMenuItem<String>>[
         DropdownMenuItem<String>(value: 'PKR (Rs)', child: Text('PKR (Rs)')),
-        DropdownMenuItem<String>(value: 'USD ($)', child: Text('USD ($)')),
+        DropdownMenuItem<String>(value: 'USD (\$)', child: Text('USD (\$)')),
         DropdownMenuItem<String>(value: 'AED (د.إ)', child: Text('AED (د.إ)')),
       ],
       onChanged: (String? value) {
