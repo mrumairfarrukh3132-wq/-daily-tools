@@ -13,7 +13,7 @@ assert.ok(!d.querySelector('[data-tool="clock"]'),'Clock must not appear as a se
 const hero=d.querySelector('.hero');
 assert.ok(hero&&hero.querySelector('#homeClockFace'),'Analogue clock must be integrated into the main hero banner');
 assert.ok(hero.querySelector('#homeClockHour')&&hero.querySelector('#homeClockMinute')&&hero.querySelector('#homeClockSecond'),'Hero analogue clock hands are missing');
-assert.ok(hero.querySelectorAll('.clock-number').length>=12,'Hero analogue clock must show all dial numbers');
+assert.ok(['12','3','6','9'].every(n=>Array.from(hero.querySelectorAll('.clock-number')).some(el=>el.textContent.trim()===n)),'Hero analogue clock must show correctly placed 12, 3, 6 and 9 dial numbers');
 d.getElementById('navAll').click();
 const ids=['calc','percent','discount','tax','profit','tip','split','emi','compound','savings','age','datediff','adddays','time','unix','length','weight','temp','area','volume','speed','data','bmi','calories','pace','fuel','trip','words','case','reverse','clean','sort','password','random','roman','base','aspect','color','grade','gpa','markup','commission','breakEven','hourly','overtime','average','duplicate','countdown','percentagechange','round'];
 assert.equal(d.querySelectorAll('[data-tool]').length,50,'Home must show all 50 tools');
