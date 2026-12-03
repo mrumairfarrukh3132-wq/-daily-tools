@@ -35,6 +35,10 @@ body{overflow-x:hidden}.topbar{gap:12px}.menu-btn{width:42px;height:42px;border:
 .mini-app-screen .favorite-btn{min-height:46px;margin:12px 0}
 .mini-app-screen .clock-app{flex:1;min-height:0;justify-content:center}
 @media(max-width:430px){.home-clock{align-items:flex-start;flex-direction:column}.home-clock-open{width:100%}}
+
+/* Integrated home banner clock: single dial, correctly anchored hands */
+.hero{gap:16px;min-height:190px}.hero-copy{flex:1;min-width:0}.hero-clock{width:clamp(108px,29vw,138px);flex:0 0 clamp(108px,29vw,138px);display:grid;place-items:center;margin-right:2px}.hero-clock-face{width:100%;border-width:4px;box-shadow:0 0 0 6px #22d3c512,0 12px 26px #0006,inset 0 0 18px #22d3c51a}.hero-clock-face:before{inset:8%}.hero-clock-face .clock-number{font-size:clamp(10px,2.6vw,13px);line-height:1;z-index:1}.hero-clock-face .n12{top:8%;left:50%;transform:translateX(-50%)}.hero-clock-face .n3{right:8%;top:50%;transform:translateY(-50%)}.hero-clock-face .n6{bottom:8%;left:50%;transform:translateX(-50%)}.hero-clock-face .n9{left:8%;top:50%;transform:translateY(-50%)}.hero-clock-face .clock-hand{left:50%;bottom:50%;transform-origin:50% 100%;margin:0}.hero-clock-face .clock-hand.hour{width:4px;height:25%}.hero-clock-face .clock-hand.minute{width:3px;height:34%}.hero-clock-face .clock-hand.second{width:2px;height:40%}.hero-clock-face .clock-pin{width:10px;height:10px}.home-clock{display:none!important}
+@media(max-width:430px){.hero{padding:19px 14px;gap:8px;min-height:170px}.hero-clock{width:clamp(100px,30vw,122px);flex-basis:clamp(100px,30vw,122px)}.hero h1{font-size:clamp(22px,6vw,29px)}.hero p{font-size:12px}.hero-pills{gap:5px;margin-top:12px}.hero-pills span{font-size:9px;padding:5px 7px}}
 </style></head><body>
 <div class="app">
 <header class="topbar"><button class="menu-btn" id="menuOpen" aria-label="Open menu">☰</button><div class="brand"><span class="brand-mark">✦</span><span>Daily Tools</span></div><span class="top-tag">51 TOOLS • OFFLINE</span></header>
