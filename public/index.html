@@ -64,7 +64,7 @@ select:not(.lang-native) option{background:#0b1d3a;color:#edf5ff}
 @media(prefers-reduced-motion:reduce){.clock-theme,.clock-face:before,.clock-face:after{animation:none}}
 
 /* Daily Tools v6: immersive mini-app workspace and startup splash */
-#bootSplash{display:none!important;position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#174b86 0,transparent 38%),#06122b;opacity:1;visibility:visible;transition:opacity .45s ease,visibility .45s ease}
+#bootSplash{display:grid;position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#174b86 0,transparent 38%),#06122b;opacity:1;visibility:visible;transition:opacity .45s ease,visibility .45s ease}
 #bootSplash.done{opacity:0;visibility:hidden;pointer-events:none}
 .boot-inner{display:grid;justify-items:center;gap:16px}
 .boot-logo{width:76px;height:76px;border-radius:25px;display:grid;place-items:center;background:linear-gradient(145deg,#18d4e8,#0876ff);font-size:40px;font-weight:900;box-shadow:0 12px 42px #0876ff55;animation:bootPulse 1s ease-in-out infinite alternate}
@@ -177,13 +177,29 @@ html[data-theme="light"] .intro select{background:#fff;color:#17243b;border-colo
 .theme-choice button[aria-pressed="true"]{border-color:#18d4e8;box-shadow:0 0 0 2px #18d4e833;background:#12456b}
 html[data-theme="light"] .theme-choice button{background:#fff;color:#24334b;border-color:#c6d3e5}
 html[data-theme="light"] .theme-choice button[aria-pressed="true"]{background:#e6f5fb;border-color:#0798b1}
+</style><style id="daily-tools-startup-guide">
+#guideOverlay{position:fixed;inset:0;z-index:10050;display:none;align-items:flex-end;justify-content:center;padding:18px;background:#020817c9;backdrop-filter:blur(7px)}
+#guideOverlay.show{display:flex}
+#guideCard{width:min(540px,100%);padding:23px;border:1px solid #315783;border-radius:25px;background:linear-gradient(155deg,#142e58,#08172f);box-shadow:0 22px 70px #000b;animation:guideIn .28s ease-out}
+@keyframes guideIn{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+#guideEyebrow{color:#35d7e8;font-size:11px;font-weight:850;letter-spacing:1.5px;text-transform:uppercase}
+#guideTitle{font-size:24px;margin:9px 0}
+#guideText{color:#c0d0e9;line-height:1.65;margin:0 0 20px}
+#guideActions{display:flex;gap:9px;align-items:center}
+#guideSkip{border:1px solid #385b89;background:transparent;color:#dbe8fa;border-radius:12px;padding:12px 15px}
+#guideNext{flex:1}
+#guideDots{display:flex;gap:6px;margin:0 0 17px}
+#guideDots i{height:4px;flex:1;border-radius:9px;background:#30476a}
+#guideDots i.active{background:#18d4e8}
+#replayGuide{margin-top:5px}
+@media(min-width:700px){#guideOverlay{align-items:center}}
 </style></head><body><section id="bootSplash" aria-label="Loading Daily Tools"><div class="boot-inner"><div class="boot-logo">◈</div><div class="boot-name">Daily <span>Tools</span></div><div class="boot-loader"></div></div></section><script>window.setTimeout(function(){var s=document.getElementById("bootSplash");if(s)s.classList.add("done")},1500);</script><select id="lang" class="lang-native" aria-hidden="true"><option value="en">English</option><option value="ur">اردو</option><option value="es">Español</option><option value="ar">العربية</option></select><section id="intro" class="intro"><div class="intro-card"><div class="logo-mark">◈</div><h1>Welcome to <span style="color:#18d4e8">Daily Tools</span></h1><p>Your everyday toolkit, thoughtfully organised. Choose your language to get started.</p><p class="intro-language-note">You can choose your language later in Settings.</p><button id="startApp" class="primary">Continue →</button><p style="font-size:12px;margin-top:18px">40+ useful tools · Fast · Simple</p></div></section><div id="appShell" class="shell"><header class="top"><button id="menuOpen" class="hamb" aria-label="Open menu">☰</button><div class="brand">◈ Daily <span>Tools</span></div></header><section class="hero"><div id="clockDeck" aria-label="Swipe left or right to change clock theme">
 <div class="clock-viewport" id="clockViewport"><div class="clock-track">
 <section class="clock-slide clock-style-one"><div class="clock-copy"><div class="clock-kicker">DAILY TOOLS · YOUR TIME</div><div class="clock-time live-clock">--:--:--</div><div class="clock-date live-date">Loading date…</div><div class="clock-caption">Good time for something productive</div></div><div class="clock-face" aria-hidden="true"><i class="clock-dot"></i></div></section>
 <section class="clock-slide clock-style-two"><div class="clock-copy"><div class="clock-kicker">MINIMAL CLOCK</div><div class="clock-time live-clock">--:--:--</div><div class="clock-date live-date">Loading date…</div><div class="clock-caption">A fresh moment, every second</div></div><div class="minimal-orbit" aria-hidden="true"><span></span></div></section>
 <section class="clock-slide clock-style-three"><div class="clock-copy"><div class="clock-kicker">NEON TIME</div><div class="clock-time live-clock">--:--:--</div><div class="clock-date live-date">Loading date…</div><div class="clock-caption">Stay focused. Keep moving.</div></div><div class="neon-ring" aria-hidden="true">◷</div></section>
 <section class="clock-slide clock-style-four"><div class="clock-copy"><div class="clock-kicker">YOUR DAY AT A GLANCE</div><div class="clock-time live-clock">--:--:--</div><div class="clock-date live-date">Loading date…</div><div class="clock-caption">Your daily shortcuts, all in one place</div></div><div class="date-orbit" aria-hidden="true">✦</div></section>
-</div></div><div class="clock-dots" id="clockDots" aria-label="Clock theme selection"><button class="active" data-slide="0" aria-label="Clock theme 1"></button><button data-slide="1" aria-label="Clock theme 2"></button><button data-slide="2" aria-label="Clock theme 3"></button><button data-slide="3" aria-label="Clock theme 4"></button></div></div><h1 id="hero">Your everyday <em>smart tools</em></h1><p id="sub">Simple, fast and useful tools — all in one place.</p></section><input id="search" class="search" placeholder="⌕ Search 40+ tools..."><section id="homeCategories" class="home-section"><h3 id="catTitle">Explore categories</h3><div id="categoryCards" class="category-cards"></div></section><div class="all-tools-head"><h3 id="listTitle">Popular tools</h3><button id="showAll">View all 40+</button></div><div id="count" class="muted"></div><main id="tools" class="grid"></main><div class="ad">Advertisement space · AdMob setup required before real ads can appear.</div><p class="muted" style="text-align:center">Daily Tools · English · اردو · Español · العربية</p></div><div id="drawerBack" class="drawer-back"><nav class="drawer"><div class="drawer-head"><strong>◈ Daily Tools</strong><button id="menuClose" class="pill">✕</button></div><button class="drawer-item selected" data-page="home"><span>⌂</span>Home</button><button class="drawer-item" data-page="all"><span>▦</span>All tools</button><button class="drawer-item" data-page="favorites"><span>♡</span>Favorites</button><div class="drawer-label">BROWSE CATEGORIES</div><div id="drawerCategories" class="category-list"></div><div class="drawer-label">YOUR ACCOUNT</div><button class="drawer-item" data-page="account"><span>◉</span>Account & Backup</button><button class="drawer-item" data-page="settings"><span>⚙</span>Settings</button></nav></div><div id="modal" class="modal"><section class="dialog"><div class="head"><h2 id="mtitle">Tool</h2><button id="close" class="pill">✕</button></div><div id="mbody"></div></section></div><script src="./app.js"></script><script>if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});</script><script>
+</div></div><div class="clock-dots" id="clockDots" aria-label="Clock theme selection"><button class="active" data-slide="0" aria-label="Clock theme 1"></button><button data-slide="1" aria-label="Clock theme 2"></button><button data-slide="2" aria-label="Clock theme 3"></button><button data-slide="3" aria-label="Clock theme 4"></button></div></div><h1 id="hero">Your everyday <em>smart tools</em></h1><p id="sub">Simple, fast and useful tools — all in one place.</p></section><input id="search" class="search" placeholder="⌕ Search 40+ tools..."><section id="homeCategories" class="home-section"><h3 id="catTitle">Explore categories</h3><div id="categoryCards" class="category-cards"></div></section><div class="all-tools-head"><h3 id="listTitle">Popular tools</h3><button id="showAll">View all 40+</button></div><div id="count" class="muted"></div><main id="tools" class="grid"></main><div class="ad">Advertisement space · AdMob setup required before real ads can appear.</div><p class="muted" style="text-align:center">Daily Tools · English · اردو · Español · العربية</p></div><div id="drawerBack" class="drawer-back"><nav class="drawer"><div class="drawer-head"><strong>◈ Daily Tools</strong><button id="menuClose" class="pill">✕</button></div><button class="drawer-item selected" data-page="home"><span>⌂</span>Home</button><button class="drawer-item" data-page="all"><span>▦</span>All tools</button><button class="drawer-item" data-page="favorites"><span>♡</span>Favorites</button><div class="drawer-label">BROWSE CATEGORIES</div><div id="drawerCategories" class="category-list"></div><div class="drawer-label">YOUR ACCOUNT</div><button class="drawer-item" data-page="account"><span>◉</span>Account & Backup</button><button class="drawer-item" data-page="settings"><span>⚙</span>Settings</button><button class="drawer-item" id="replayGuide"><span>ⓘ</span>App guide</button></nav></div><div id="modal" class="modal"><section class="dialog"><div class="head"><h2 id="mtitle">Tool</h2><button id="close" class="pill">✕</button></div><div id="mbody"></div></section></div><script src="./app.js"></script><script>if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});</script><script>
 /* Native select enhancement: keep the original select as the source of truth. */
 (function(){
  const selector='select:not(.lang-native):not([multiple]):not([size])';
@@ -241,6 +257,44 @@ html[data-theme="light"] .theme-choice button[aria-pressed="true"]{background:#e
  if(clockViewport&&clockDots.length){const setClockDot=()=>{const index=Math.round(clockViewport.scrollLeft/clockViewport.clientWidth);clockDots.forEach((dot,i)=>dot.classList.toggle('active',i===index))};clockViewport.addEventListener('scroll',()=>requestAnimationFrame(setClockDot),{passive:true});clockDots.forEach(dot=>dot.addEventListener('click',()=>clockViewport.scrollTo({left:Number(dot.dataset.slide)*clockViewport.clientWidth,behavior:'smooth'})));window.addEventListener('resize',setClockDot);}
   document.addEventListener('click',e=>{if(e.target.closest('[data-page]'))setTimeout(updateNav,0)});
  window.addEventListener('load',updateNav);
+})();
+</script>
+<section id="guideOverlay" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+ <div id="guideCard"><div id="guideEyebrow">DAILY TOOLS · QUICK GUIDE</div><div id="guideDots"></div><h2 id="guideTitle">Welcome to Daily Tools</h2><p id="guideText">Let’s take a quick tour.</p><div id="guideActions"><button id="guideSkip" type="button">Skip</button><button id="guideNext" class="primary" type="button">Next →</button></div></div>
+</section>
+<script id="dailyToolsStartupGuide">
+(function(){
+ const splash=document.getElementById('bootSplash'),intro=document.getElementById('intro'),app=document.getElementById('appShell');
+ const overlay=document.getElementById('guideOverlay'),title=document.getElementById('guideTitle'),copy=document.getElementById('guideText'),dots=document.getElementById('guideDots'),next=document.getElementById('guideNext'),skip=document.getElementById('guideSkip');
+ const translations={
+ en:{eyebrow:'DAILY TOOLS · QUICK GUIDE',steps:[['Welcome to Daily Tools','Your everyday toolkit brings calculators, converters, text helpers and more together in one place.'],['Find any tool','Use Search to find a tool by name. Browse categories to explore related tools.'],['Open a mini app','Tap any tool card to open its full-screen workspace, enter values and calculate.'],['Save your favourites','Inside a tool, save it to favourites. Open Saved to reach your favourite tools quickly.'],['Make it yours','Open the side menu for Settings, language, appearance and your account options. You can replay this guide anytime.']],skip:'Skip',next:'Next →',finish:'Start using Daily Tools'},
+ ur:{eyebrow:'ڈیلی ٹولز · رہنمائی',steps:[['ڈیلی ٹولز میں خوش آمدید','کیلکولیٹر، کنورٹر، ٹیکسٹ ٹولز اور روزمرہ کے مفید ٹولز ایک ہی جگہ موجود ہیں۔'],['اپنا ٹول تلاش کریں','سرچ میں ٹول کا نام لکھیں یا مختلف اقسام دیکھ کر ٹول منتخب کریں۔'],['منی ایپ کھولیں','کسی بھی ٹول پر ٹیپ کریں، اس کی مکمل اسکرین کھلے گی۔ اپنی ویلیوز درج کریں اور حساب کریں۔'],['پسندیدہ ٹول محفوظ کریں','ٹول کے اندر Save دبائیں۔ بعد میں Saved سے اسے فوراً کھول سکتے ہیں۔'],['ایپ اپنی مرضی کے مطابق بنائیں','سائیڈ مینو سے Settings، زبان، تھیم اور اکاؤنٹ کے اختیارات کھولیں۔ یہ رہنمائی دوبارہ بھی دیکھ سکتے ہیں۔']],skip:'چھوڑیں',next:'اگلا ←',finish:'ڈیلی ٹولز شروع کریں'},
+ es:{eyebrow:'DAILY TOOLS · GUÍA RÁPIDA',steps:[['Te damos la bienvenida','Calculadoras, conversores, herramientas de texto y utilidades diarias en un solo lugar.'],['Encuentra una herramienta','Usa Buscar o explora las categorías para encontrar lo que necesitas.'],['Abre una miniaplicación','Toca una tarjeta, introduce tus valores y calcula en pantalla completa.'],['Guarda tus favoritas','Guarda herramientas y vuelve a ellas desde Favoritos.'],['Personaliza la app','Abre el menú lateral para cambiar idioma, apariencia y opciones de cuenta. Puedes repetir esta guía cuando quieras.']],skip:'Omitir',next:'Siguiente →',finish:'Empezar'},
+ ar:{eyebrow:'أدوات يومية · دليل سريع',steps:[['مرحباً بك في Daily Tools','الحاسبات والمحولات وأدوات النص والاستخدام اليومي كلها في مكان واحد.'],['ابحث عن أي أداة','استخدم البحث أو تصفح الفئات للعثور على الأداة المناسبة.'],['افتح أداة مصغرة','اضغط على بطاقة الأداة وأدخل القيم واحسب في شاشة كاملة.'],['احفظ أدواتك المفضلة','احفظ الأدوات وافتحها لاحقاً من المفضلة.'],['خصص التطبيق','افتح القائمة الجانبية لتغيير اللغة والمظهر وإعدادات الحساب. يمكنك إعادة هذا الدليل متى شئت.']],skip:'تخطي',next:'التالي →',finish:'ابدأ الاستخدام'}
+ };
+ let step=0,items;
+ function lang(){return localStorage.getItem('dt-lang')||'en'}
+ function close(){overlay.classList.remove('show');localStorage.setItem('dt-guide-seen','1')}
+ function draw(){
+  const t=translations[lang()]||translations.en;items=t.steps;
+  document.getElementById('guideEyebrow').textContent=t.eyebrow;
+  title.textContent=items[step][0];copy.textContent=items[step][1];
+  dots.innerHTML=items.map((_,i)=>'<i class="'+(i===step?'active':'')+'"></i>').join('');
+  skip.textContent=t.skip;next.textContent=step===items.length-1?t.finish:t.next;
+ }
+ function openGuide(){step=0;draw();overlay.classList.add('show')}
+ next.addEventListener('click',()=>{if(step<items.length-1){step++;draw()}else close()});
+ skip.addEventListener('click',close);
+ document.getElementById('replayGuide').addEventListener('click',()=>{document.getElementById('drawerBack').classList.remove('show');openGuide()});
+ window.addEventListener('load',()=>{
+  try{if(typeof window.render==='function')window.render()}catch(e){console.error('Daily Tools initial render failed',e)}
+  setTimeout(()=>{
+   if(intro)intro.classList.add('hide');
+   if(app)app.style.display='block';
+   if(splash)splash.classList.add('done');
+   if(!localStorage.getItem('dt-guide-seen'))openGuide();
+  },1750);
+ });
 })();
 </script>
 </body></html>
