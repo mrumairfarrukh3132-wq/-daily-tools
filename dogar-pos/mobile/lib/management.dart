@@ -149,7 +149,23 @@ class _RestaurantSettingsPageState extends State<RestaurantSettingsPage> {
     TextField(controller:name,decoration:const InputDecoration(labelText:'Restaurant name',border:OutlineInputBorder())),
     const SizedBox(height:10),TextField(controller:address,decoration:const InputDecoration(labelText:'Address',border:OutlineInputBorder())),
     const SizedBox(height:10),TextField(controller:phone,keyboardType:TextInputType.phone,decoration:const InputDecoration(labelText:'Phone / WhatsApp',border:OutlineInputBorder())),
-    const SizedBox(height:10),DropdownButtonFormField<String>(initialValue:currency,decoration:const InputDecoration(labelText:'Currency',border:OutlineInputBorder()),items:['PKR (Rs)','USD ($)','AED (د.إ)'].map((x)=>DropdownMenuItem(value:x,child:Text(x))).toList(),onChanged:(v)=>setState(()=>currency=v??currency)),
+    DropdownButtonFormField<String>(
+      initialValue: currency,
+      decoration: const InputDecoration(
+        labelText: 'Currency',
+        border: OutlineInputBorder(),
+      ),
+      items: const <DropdownMenuItem<String>>[
+        DropdownMenuItem<String>(value: 'PKR (Rs)', child: Text('PKR (Rs)')),
+        DropdownMenuItem<String>(value: 'USD ($)', child: Text('USD ($)')),
+        DropdownMenuItem<String>(value: 'AED (د.إ)', child: Text('AED (د.إ)')),
+      ],
+      onChanged: (String? value) {
+        if (value != null) {
+          setState(() => currency = value);
+        }
+      },
+    ),
     const SizedBox(height:10),TextField(controller:tax,keyboardType:const TextInputType.numberWithOptions(decimal:true),decoration:const InputDecoration(labelText:'Tax percentage',border:OutlineInputBorder())),
     const SizedBox(height:16),FilledButton.icon(onPressed:(){final t=double.tryParse(tax.text);if(name.text.trim().isEmpty||t==null||t<0||t>100){ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Please check restaurant name and tax percentage.')));return;}ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Settings changed on this screen. Permanent saving will be enabled with database setup.')));},icon:const Icon(Icons.save),label:const Text('Save Settings')),
     const Card(child:ListTile(leading:Icon(Icons.print,color:posRed),title:Text('Printer profiles'),subtitle:Text('Kitchen and customer printer routing is pending hardware integration.'))),
