@@ -76,6 +76,7 @@ let dom;
   };
 
   for (const id of ids.filter(x => x !== 'calc')) {
+    console.log('Smoke testing tool:', id);
     try {
       w.open(id);
       const panel = d.querySelector('#mbody .workspace-panel');
