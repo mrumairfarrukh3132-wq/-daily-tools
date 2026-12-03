@@ -30,3 +30,4 @@ try {
 } finally {
   dom.window.close();
 }
+process.exit(0);
