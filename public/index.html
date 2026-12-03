@@ -64,7 +64,7 @@ select:not(.lang-native) option{background:#0b1d3a;color:#edf5ff}
 @media(prefers-reduced-motion:reduce){.clock-theme,.clock-face:before,.clock-face:after{animation:none}}
 
 /* Daily Tools v6: immersive mini-app workspace and startup splash */
-#bootSplash{display:grid;position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#174b86 0,transparent 38%),#06122b;opacity:1;visibility:visible;transition:opacity .45s ease,visibility .45s ease}
+#bootSplash{display:grid;position:fixed;inset:0;z-index:9999;place-items:center;background:radial-gradient(circle at 50% 35%,#174b86 0,transparent 38%),#06122b;opacity:1;visibility:visible;transition:opacity .45s ease,visibility .45s ease;animation:splashFailsafe 0s linear 3s forwards}\n@keyframes splashFailsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
 #bootSplash.done{opacity:0;visibility:hidden;pointer-events:none}
 .boot-inner{display:grid;justify-items:center;gap:16px}
 .boot-logo{width:76px;height:76px;border-radius:25px;display:grid;place-items:center;background:linear-gradient(145deg,#18d4e8,#0876ff);font-size:40px;font-weight:900;box-shadow:0 12px 42px #0876ff55;animation:bootPulse 1s ease-in-out infinite alternate}
@@ -286,15 +286,19 @@ html[data-theme="light"] .theme-choice button[aria-pressed="true"]{background:#e
  next.addEventListener('click',()=>{if(step<items.length-1){step++;draw()}else close()});
  skip.addEventListener('click',close);
  document.getElementById('replayGuide').addEventListener('click',()=>{document.getElementById('drawerBack').classList.remove('show');openGuide()});
- window.addEventListener('load',()=>{
+ let booted=false;
+ function bootApp(){
+  if(booted)return;booted=true;
   try{if(typeof window.render==='function')window.render()}catch(e){console.error('Daily Tools initial render failed',e)}
-  setTimeout(()=>{
-   if(intro)intro.classList.add('hide');
-   if(app)app.style.display='block';
-   if(splash)splash.classList.add('done');
-   if(!localStorage.getItem('dt-guide-seen'))openGuide();
-  },1750);
- });
+  if(intro)intro.classList.add('hide');
+  if(app)app.style.display='block';
+  if(splash)splash.classList.add('done');
+  if(!localStorage.getItem('dt-guide-seen'))openGuide();
+ }
+ if(document.readyState==='complete'||document.readyState==='interactive')setTimeout(bootApp,120);
+ else window.addEventListener('DOMContentLoaded',bootApp,{once:true});
+ window.addEventListener('load',bootApp,{once:true});
+ setTimeout(bootApp,2200);
 })();
 </script>
 </body></html>
