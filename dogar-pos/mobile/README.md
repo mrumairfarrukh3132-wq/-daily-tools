@@ -32,3 +32,6 @@ Do not commit `google-services.json`, API secrets, signing keys, or other creden
 4. Full itemized customer receipts and kitchen KOTs (including Served By)
 5. ESC/POS printer profiles and test/retry/reprint
 6. Offline queue, reporting, audit logs and permissions
+
+
+Build verification: GitHub Actions runs `flutter analyze lib` and builds a debug APK for testing.
