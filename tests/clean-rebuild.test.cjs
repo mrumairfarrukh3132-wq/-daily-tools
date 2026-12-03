@@ -10,8 +10,8 @@ w.eval(source);
 d.dispatchEvent(new w.Event('DOMContentLoaded'));
 d.getElementById('startApp').click();
 d.getElementById('navAll').click();
-const ids=['calc','percent','discount','tax','profit','tip','split','emi','compound','savings','age','datediff','adddays','time','unix','length','weight','temp','area','volume','speed','data','bmi','calories','pace','fuel','trip','words','case','reverse','clean','sort','password','random','roman','base','aspect','color','grade','gpa','markup','commission','breakEven','hourly','overtime','average','duplicate','countdown','percentagechange','round'];
-assert.equal(d.querySelectorAll('[data-tool]').length,50,'Home must show all 50 tools');
+const ids=['clock','calc','percent','discount','tax','profit','tip','split','emi','compound','savings','age','datediff','adddays','time','unix','length','weight','temp','area','volume','speed','data','bmi','calories','pace','fuel','trip','words','case','reverse','clean','sort','password','random','roman','base','aspect','color','grade','gpa','markup','commission','breakEven','hourly','overtime','average','duplicate','countdown','percentagechange','round'];
+assert.equal(d.querySelectorAll('[data-tool]').length,51,'Home must show all 51 tools');
 const vals={a:'10',b:'20',c:'3'};
 for(const id of ids){
  const card=d.querySelector('[data-tool="'+id+'"]');assert.ok(card,'Missing tool card '+id);card.click();
@@ -65,6 +65,6 @@ for(const id of ids){
  assert.ok(!/Enter valid|Choose |must not|Invalid|Cannot |positive values|Check your|Marks must|Selling price must|Old value cannot/i.test(output),'Tool rejected valid smoke-test inputs for '+id+': '+output);
  d.querySelector('#toolClose').click();
 }
-assert.equal(d.querySelectorAll('[data-tool]').length,50);
+assert.equal(d.querySelectorAll('[data-tool]').length,51);
 console.log('PASS: startup rendered all 50 tools and each tool opened and returned a result.');
 dom.window.close();
