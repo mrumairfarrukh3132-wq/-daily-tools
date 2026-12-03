@@ -35,3 +35,6 @@ Do not commit `google-services.json`, API secrets, signing keys, or other creden
 
 
 Build verification: GitHub Actions runs `flutter analyze lib` and builds a debug APK for testing.
+
+
+Build verification: currency labels escape special characters; the Android CI workflow builds the debug APK on branch updates.
