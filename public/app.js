@@ -71,7 +71,7 @@ if(k==='='){if(!exprText)return;try{var before=exprText,answer=expr(exprText);hi
 if(justSolved&&(/[0-9.]/.test(k)))exprText='';
 justSolved=false;
 var token=k==='×'?'*':k==='÷'?'/':k==='−'?'-':k;
-if(/[+-*/]/.test(token)&&(/[+-*/]$/.test(exprText)))exprText=exprText.slice(0,-1);
+if(/[+*\/-]/.test(token)&&(/[+-*/]$/.test(exprText)))exprText=exprText.slice(0,-1);
 if(token==='.'&&exprText.split(/[+-*/()]/).pop().includes('.'))return;
 exprText+=token;paint()
 }
