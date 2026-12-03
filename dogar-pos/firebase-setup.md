@@ -10,6 +10,12 @@ Use the existing Firebase project:
 
 The POS app registration has been confirmed by the owner. The app-specific ID above came from the POS client entry in the downloaded `google-services.json`.
 
+## Owner identity
+
+- Initial POS owner sign-in email: `umairfarrukh3132@gmail.com` (same account used by Committee Plus).
+- POS owner authorization must be explicitly checked in POS-specific security rules; do not assume that a Committee Plus profile document or role automatically grants POS access.
+- Keep POS staff profiles in `posUsers/{uid}` so POS roles remain separate from Committee Plus roles.
+
 ## Important: separate Android app registration
 
 Reusing the Firebase project does NOT mean reusing the Committee Plus Android app ID or package configuration. Dogar POS has its own Android package and app ID. Keep the POS-specific `google-services.json` separate from Committee Plus configuration. Generate POS-specific Flutter Firebase options from the POS client entry only.
