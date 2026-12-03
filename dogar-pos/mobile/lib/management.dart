@@ -54,29 +54,69 @@ class _MenuManagementPageState extends State<MenuManagementPage> {
 
 class StaffManagementPage extends StatefulWidget {
   const StaffManagementPage({super.key});
-  @override State<StaffManagementPage> createState()=>_StaffManagementPageState();
+  @override
+  State<StaffManagementPage> createState() => _StaffManagementPageState();
 }
 class _StaffManagementPageState extends State<StaffManagementPage> {
-  final staff=<Map<String,String>>[
+  final staff = <Map<String, String>>[
     {'name':'Owner','role':'Owner','email':'umairfarrukh3132@gmail.com'},
     {'name':'Manager','role':'Manager','email':'manager@example.com'},
     {'name':'Cashier','role':'Cashier','email':'cashier@example.com'},
     {'name':'Kitchen','role':'Kitchen','email':'kitchen@example.com'},
   ];
-  void addStaff(){
-    final name=TextEditingController(),email=TextEditingController();
-    String role='Order Taker';
-    showDialog(context:context,builder:(d)=>StatefulBuilder(builder:(d,setD)=>AlertDialog(
-      title:const Text('Add staff member'),
-      content:Column(mainAxisSize:MainAxisSize.min,children:[
-        TextField(controller:name,decoration:const InputDecoration(labelText:'Full name')),
-        TextField(controller:email,keyboardType:TextInputType.emailAddress,decoration:const InputDecoration(labelText:'Email')),
-        DropdownButtonFormField<String>(initialValue:role,decoration:const InputDecoration(labelText:'Role'),items:['Manager','Cashier','Order Taker','Kitchen'].map((r)=>DropdownMenuItem(value:r,child:Text(r))).toList(),onChanged:(v)=>setD(()=>role=v??role)),
+  void addStaff() {
+    final name = TextEditingController();
+    final email = TextEditingController();
+    String role = 'Order Taker';
+    showDialog(context: context, builder: (d) => StatefulBuilder(builder: (d, setD) => AlertDialog(
+      title: const Text('Add staff member'),
+      content: Column(mainAxisSize: MainAxisSize.min, children: [
+        TextField(controller: name, decoration: const InputDecoration(labelText: 'Full name')),
+        TextField(controller: email, decoration: const InputDecoration(labelText: 'Email')),
+        DropdownButtonFormField<String>(
+          initialValue: role,
+          items: ['Manager','Cashier','Order Taker','Kitchen'].map((r) => DropdownMenuItem<String>(value:r, child:Text(r))).toList(),
+          onChanged: (v) => setD(() => role = v ?? role),
+        ),
       ]),
-      actions:[TextButton(onPressed:()=>Navigator.pop(d),child:const Text('Cancel')),FilledButton(onPressed:(){if(name.text.trim().isEmpty||!email.text.contains('@'))return;setState(()=>staff.add({'name':name.text.trim(),'email':email.text.trim(),'role':role}));Navigator.pop(d);},child:const Text('Add'))],
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(d), child: const Text('Cancel')),
+        FilledButton(onPressed: () {
+          if (name.text.trim().isEmpty || !email.text.contains('@')) return;
+          setState(() => staff.add({'name':name.text.trim(),'email':email.text.trim(),'role':role}));
+          Navigator.pop(d);
+        }, child: const Text('Add')),
+      ],
     )));
   }
-  @override Widget build(BuildContext context)=>Scaffold(appBar:AppBar(title:const Text('Staff & Roles'),actions:[IconButton(onPressed:addStaff,icon:const Icon(Icons.person_add))]),floatingActionButton:FloatingActionButton.extended(onPressed:addStaff,backgroundColor:posRed,foregroundColor:Colors.white,icon:const Icon(Icons.person_add),label:const Text('Add Staff')),body:ListView(children:staff.map((s)=>Card(child:ListTile(leading:CircleAvatar(backgroundColor:posRed,child:Text(s['name']![0].toUpperCase(),style:const TextStyle(color:Colors.white))),title:Text(s['name']!,style:const TextStyle(fontWeight:FontWeight.bold)),subtitle:Text('${s['email']}\nRole: ${s['role']}'),isThreeLine:true,trailing:s['role']=='Owner'?const Icon(Icons.verified,color:posRed):PopupMenuButton<String>(onSelected:(v){if(v=='remove')setState(()=>staff.remove(s));if(v.startsWith('role:'))setState(()=>s['role']=v.substring(5));},itemBuilder:(_)=>['Manager','Cashier','Order Taker','Kitchen'].map((r)=>PopupMenuItem(value:'role:$r',child:Text('Set $r'))).toList()..add(const PopupMenuItem(value:'remove',child:Text('Remove')))))).toList()));
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Staff & Roles'), actions: [IconButton(onPressed:addStaff, icon:const Icon(Icons.person_add))]),
+      floatingActionButton: FloatingActionButton.extended(onPressed:addStaff, backgroundColor:posRed, foregroundColor:Colors.white, icon:const Icon(Icons.person_add), label:const Text('Add Staff')),
+      body: ListView(
+        children: staff.map((s) {
+          final role = s['role'] ?? '';
+          return Card(child: ListTile(
+            leading: CircleAvatar(backgroundColor:posRed, child:Text((s['name'] ?? '?')[0].toUpperCase(), style:const TextStyle(color:Colors.white))),
+            title: Text(s['name'] ?? ''),
+            subtitle: Text('${s['email']}\nRole: $role'),
+            isThreeLine: true,
+            trailing: role == 'Owner' ? const Icon(Icons.verified, color:posRed) : PopupMenuButton<String>(
+              onSelected: (v) {
+                if (v == 'remove') setState(() => staff.remove(s));
+                if (v.startsWith('role:')) setState(() => s['role'] = v.substring(5));
+              },
+              itemBuilder: (_) => [
+                ...['Manager','Cashier','Order Taker','Kitchen'].map((r) => PopupMenuItem<String>(value:'role:$r', child:Text('Set $r'))),
+                const PopupMenuItem<String>(value:'remove', child:Text('Remove')),
+              ],
+            ),
+          ));
+        }).toList(),
+      ),
+    );
+  }
 }
 
 class ReportsPage extends StatelessWidget {
