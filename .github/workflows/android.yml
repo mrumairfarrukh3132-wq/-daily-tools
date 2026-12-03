@@ -29,7 +29,7 @@ jobs:
       - name: Install browser test dependency
         run: npm install --no-save jsdom@24
       - name: Run all tool smoke tests
-        run: node tests/tools-smoke.test.cjs
+        run: timeout 90s node tests/tools-smoke.test.cjs
       - run: npm install
       - run: npx cap add android
       - run: npx cap sync android
