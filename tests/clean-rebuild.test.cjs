@@ -85,6 +85,36 @@ for(const id of ids){
  } d.querySelector('#toolClose').click();
 }
 assert.equal(d.querySelectorAll('[data-tool]').length,50);
+// Verify every Explore category button filters to its own tools.
+d.getElementById('navHome').click();
+const categoryIds={
+ 'Calculators':['calc','percent','discount','tax','profit','tip','split','emi','compound','savings','percentagechange'],
+ 'Date & Time':['age','datediff','adddays','time','unix','countdown'],
+ 'Converters':['length','weight','temp','area','volume','speed','data'],
+ 'Health & Fitness':['bmi','calories','pace'],
+ 'Travel':['fuel','trip'],
+ 'Text Tools':['words','case','reverse','clean','sort','password','duplicate'],
+ 'Everyday':['random','roman','base','aspect','color'],
+ 'Education':['grade','gpa'],
+ 'Business':['markup','commission','breakEven','hourly','overtime'],
+ 'Mathematics':['average','round']
+};
+for(const [category,expected] of Object.entries(categoryIds)){
+ const chip=Array.from(d.querySelectorAll('.category-chips [data-cat]')).find(el=>el.dataset.cat===category);
+ assert.ok(chip,'Missing home category button: '+category);
+ chip.click();
+ const shown=Array.from(d.querySelectorAll('#mainContent [data-tool]')).map(el=>el.dataset.tool);
+ assert.deepEqual(shown,expected,'Category button did not filter correctly: '+category);
+ assert.ok(d.querySelector('.page-title').textContent.includes(category),'Category heading did not update: '+category);
+}
+d.getElementById('navCategories').click();
+const exploreTile=d.querySelector('.category-tile[data-cat="Converters"]');
+assert.ok(exploreTile,'Explore Categories page is missing the Converters tile');
+exploreTile.click();
+assert.deepEqual(Array.from(d.querySelectorAll('#mainContent [data-tool]')).map(el=>el.dataset.tool),categoryIds['Converters'],'Explore Categories tile did not filter converter tools');
+d.getElementById('searchInput').value='BMI';
+d.getElementById('searchInput').dispatchEvent(new w.Event('input',{bubbles:true}));
+assert.ok(Array.from(d.querySelectorAll('#mainContent [data-tool]')).some(el=>el.dataset.tool==='bmi'),'Search should search across all categories after a category selection');
 assert.ok(html.includes('.dialog.mini-app-screen{width:100%'),'Full-screen workspace CSS must force the tool dialog to full viewport');
 console.log('PASS: home box has a live analogue/digital clock; no separate clock tool; all 50 tools open in full-screen mini-app workspace and return results.');
 dom.window.close();
