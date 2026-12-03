@@ -22,6 +22,17 @@ for(const id of ids){
  const card=d.querySelector('[data-tool="'+id+'"]');assert.ok(card,'Missing tool card '+id);card.click();
  const panel=d.getElementById('toolDialog');assert.ok(panel.classList.contains('mini-app-screen'),'Tool did not open as a full-screen mini app: '+id);assert.equal(panel.getAttribute('data-tool-id'),id,'Wrong mini-app identity '+id);assert.ok(panel.querySelector('#toolClose'),'Missing mini-app back control '+id);
  
+ if(id==='calc'){
+  assert.ok(panel.querySelector('.calc-keypad'),'Calculator must have its own keypad');
+  ['7','+','3','='].forEach(k=>panel.querySelector('[data-key="'+k+'"]').click());
+  assert.equal(panel.querySelector('#calcValue').textContent,'10','Calculator keypad calculation failed');
+ }else if(id==='temp'){
+  assert.ok(panel.querySelector('#tempC')&&panel.querySelector('#tempF')&&panel.querySelector('#tempK'),'Temperature mini-app needs three scales');
+  panel.querySelector('#tempC').value='100';
+  panel.querySelector('#tempC').dispatchEvent(new w.Event('input',{bubbles:true}));
+  assert.equal(panel.querySelector('#tempF').value,'212','Fahrenheit conversion failed');
+  assert.equal(panel.querySelector('#tempK').value,'373.15','Kelvin conversion failed');
+ }else{
  assert.ok(panel.querySelector('#runTool'),'Missing calculate button '+id);
  panel.querySelectorAll('input,textarea,select').forEach(el=>{
   const key=el.id.replace('f_','');
@@ -70,7 +81,8 @@ for(const id of ids){
  assert.ok(panel.querySelector('#resultValue').textContent.trim().length>0,'Empty result for '+id);
  const output=panel.querySelector('#resultValue').textContent.trim();
  assert.ok(!/Enter valid|Choose |must not|Invalid|Cannot |positive values|Check your|Marks must|Selling price must|Old value cannot/i.test(output),'Tool rejected valid smoke-test inputs for '+id+': '+output);
- d.querySelector('#toolClose').click();
+
+ } d.querySelector('#toolClose').click();
 }
 assert.equal(d.querySelectorAll('[data-tool]').length,50);
 assert.ok(html.includes('.dialog.mini-app-screen{width:100%'),'Full-screen workspace CSS must force the tool dialog to full viewport');
