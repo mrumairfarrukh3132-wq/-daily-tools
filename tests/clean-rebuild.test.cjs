@@ -9,13 +9,19 @@ const w=dom.window,d=w.document;
 w.eval(source);
 d.dispatchEvent(new w.Event('DOMContentLoaded'));
 d.getElementById('startApp').click();
+assert.ok(d.getElementById('homeClockDigital'),'Home screen must show a visible live clock');
+assert.ok(d.getElementById('homeClockDate'),'Home screen must show the current date');
+assert.ok(d.querySelector('[data-tool="clock"]'),'Home screen must have a one-tap full clock shortcut');
+assert.ok(d.getElementById('homeClockDigital').textContent!=='--:--:--','Home clock must populate immediately');
 d.getElementById('navAll').click();
 const ids=['clock','calc','percent','discount','tax','profit','tip','split','emi','compound','savings','age','datediff','adddays','time','unix','length','weight','temp','area','volume','speed','data','bmi','calories','pace','fuel','trip','words','case','reverse','clean','sort','password','random','roman','base','aspect','color','grade','gpa','markup','commission','breakEven','hourly','overtime','average','duplicate','countdown','percentagechange','round'];
 assert.equal(d.querySelectorAll('[data-tool]').length,51,'Home must show all 51 tools');
 const vals={a:'10',b:'20',c:'3'};
 for(const id of ids){
  const card=d.querySelector('[data-tool="'+id+'"]');assert.ok(card,'Missing tool card '+id);card.click();
- const panel=d.getElementById('toolDialog');assert.ok(panel.querySelector('#runTool'),'Missing calculate button '+id);
+ const panel=d.getElementById('toolDialog');assert.ok(panel.classList.contains('mini-app-screen'),'Tool did not open as a full-screen mini app: '+id);assert.equal(panel.getAttribute('data-tool-id'),id,'Wrong mini-app identity '+id);assert.ok(panel.querySelector('#toolClose'),'Missing mini-app back control '+id);
+ if(id==='clock'){assert.ok(panel.querySelector('#clockFace'),'Analogue clock face missing');assert.ok(panel.querySelector('#clockDigital'),'Digital clock missing');assert.ok(panel.querySelector('#clockDate'),'Clock date missing');assert.ok(panel.querySelector('#clockZone'),'Clock timezone missing');assert.notEqual(panel.querySelector('#clockDigital').textContent,'--:--:--','Clock did not start');d.querySelector('#toolClose').click();continue;}
+ assert.ok(panel.querySelector('#runTool'),'Missing calculate button '+id);
  panel.querySelectorAll('input,textarea,select').forEach(el=>{
   const key=el.id.replace('f_','');
   if(el.type==='date')el.value=id==='datediff'&&key==='b'?'2020-01-03':id==='countdown'?'2030-01-01':'2000-01-01';
@@ -66,5 +72,5 @@ for(const id of ids){
  d.querySelector('#toolClose').click();
 }
 assert.equal(d.querySelectorAll('[data-tool]').length,51);
-console.log('PASS: startup rendered all 51 tools and each tool opened and returned a result.');
+console.log('PASS: home live clock is visible; dedicated analogue/digital clock opens; all 51 tools open in full-screen mini-app workspace and return results.');
 dom.window.close();
