@@ -1,0 +1,71 @@
+name: Build Dogar POS Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - dogar-pos-foundation
+    paths:
+      - 'dogar-pos/mobile/**'
+      - '.github/workflows/dogar-pos-android.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Generate Android project files
+        working-directory: dogar-pos/mobile
+        run: flutter create --platforms=android --project-name dogar_pos .
+
+      - name: Set Android application ID
+        working-directory: dogar-pos/mobile
+        shell: bash
+        run: |
+          FILE="android/app/build.gradle"
+          if [ ! -f "$FILE" ]; then FILE="android/app/build.gradle.kts"; fi
+          if [[ "$FILE" == *.kts ]]; then
+            sed -i 's/applicationId = "[^"]*"/applicationId = "com.dogarfoods.pos"/' "$FILE"
+            sed -i 's/namespace = "[^"]*"/namespace = "com.dogarfoods.pos"/' "$FILE"
+          else
+            sed -i "s/applicationId '[^']*'/applicationId 'com.dogarfoods.pos'/" "$FILE"
+            sed -i "s/namespace '[^']*'/namespace 'com.dogarfoods.pos'/" "$FILE"
+          fi
+
+      - name: Resolve packages
+        working-directory: dogar-pos/mobile
+        run: flutter pub get
+
+      - name: Analyze Flutter code
+        working-directory: dogar-pos/mobile
+        run: flutter analyze
+
+      - name: Build debug APK
+        working-directory: dogar-pos/mobile
+        run: flutter build apk --debug
+
+      - name: Upload installable APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Dogar-POS-Foundation-APK
+          path: dogar-pos/mobile/build/app/outputs/flutter-apk/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
