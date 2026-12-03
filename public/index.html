@@ -64,6 +64,32 @@ body{overflow-x:hidden}.topbar{gap:12px}.menu-btn{width:42px;height:42px;border:
 .temp-field b{color:var(--muted);font-size:16px}
 .temp-note{color:var(--muted);font-size:12px;margin:0;text-align:center}
 @media(max-width:380px){.calc-key{min-height:52px}.calc-keypad{gap:7px}.calc-workspace,.temp-workspace{gap:12px}}
+
+.mini-tool-banner{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px;margin:14px 0;border:1px solid var(--line);border-radius:20px;background:linear-gradient(135deg,var(--panel2),var(--panel))}
+.mini-tool-banner h3{font-size:21px;line-height:1.2;margin:7px 0}.mini-tool-banner p{font-size:13px;color:var(--muted);margin:0;line-height:1.5;max-width:440px}
+.mini-kicker,.mini-workspace-top>span{font-size:10px;letter-spacing:.13em;font-weight:800;color:var(--accent)}
+.mini-tool-symbol{flex:0 0 58px;width:58px;height:58px;border-radius:19px;display:grid;place-items:center;font-size:31px;background:var(--panel);border:1px solid var(--line);box-shadow:0 8px 20px #0002}
+.mini-workspace-top{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 10px}
+.mini-workspace-top button,.mini-section-head button{border:0;background:transparent;color:var(--accent);font-size:12px;font-weight:750;padding:8px}
+.mini-fields{padding:15px;border:1px solid var(--line);border-radius:19px;background:var(--panel);gap:14px}
+.mini-fields .input-field{gap:7px}.mini-fields .input-field>span{font-size:12px;font-weight:700;color:var(--muted)}
+.mini-fields input,.mini-fields textarea,.mini-fields select{width:100%;min-height:48px;border:1px solid var(--line);border-radius:13px;padding:12px 13px;background:var(--bg);color:var(--text);outline:none}
+.mini-fields input:focus,.mini-fields textarea:focus,.mini-fields select:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 16%,transparent)}
+.mini-actions{margin:14px 0}.mini-actions .primary-btn{flex:1.4;font-weight:800}.mini-actions .outline-btn{flex:.8}
+.mini-result{padding:17px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:19px;background:linear-gradient(145deg,var(--panel2),var(--panel));margin:14px 0}
+.result-topline{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px;font-weight:750}
+.result-check{color:var(--accent);font-size:11px}
+.mini-result #resultValue{font-size:clamp(20px,5vw,27px);font-weight:800;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;margin:13px 0}
+.result-buttons{display:flex;gap:9px;flex-wrap:wrap}.result-buttons button{flex:1}
+.mini-guide{display:flex;gap:12px;padding:15px;margin:16px 0;border:1px solid var(--line);border-radius:17px;background:var(--panel)}
+.mini-guide-icon{flex:0 0 34px;width:34px;height:34px;border-radius:11px;background:var(--panel2);display:grid;place-items:center;color:var(--accent)}
+.mini-guide b{font-size:13px}.mini-guide p{margin:5px 0;color:var(--text);font-size:12px;line-height:1.5}.mini-guide small{color:var(--muted);font-size:11px;line-height:1.5}
+.mini-history{padding:14px;margin:14px 0;border:1px solid var(--line);border-radius:17px;background:var(--panel)}
+.mini-section-head{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.mini-history-row{width:100%;display:flex;gap:10px;align-items:center;text-align:left;padding:11px 3px;border:0;border-top:1px solid var(--line);background:transparent;color:var(--text);font-size:12px}
+.mini-history-row span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:390px){.mini-tool-banner{padding:14px}.mini-tool-symbol{width:48px;height:48px;flex-basis:48px;font-size:26px}.mini-fields{padding:12px}}
+
 </style></head><body>
 <div class="app">
 <header class="topbar"><button class="menu-btn" id="menuOpen" aria-label="Open menu">☰</button><div class="brand"><span class="brand-mark">✦</span><span>Daily Tools</span></div><span class="top-tag">51 TOOLS • OFFLINE</span></header>
