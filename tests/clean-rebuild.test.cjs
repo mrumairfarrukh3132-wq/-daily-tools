@@ -106,7 +106,8 @@ for(const [category,expected] of Object.entries(categoryIds)){
  chip.click();
  const shown=Array.from(d.querySelectorAll('#mainContent [data-tool]')).map(el=>el.dataset.tool);
  assert.deepEqual(shown,expected,'Category button did not filter correctly: '+category);
- assert.ok(d.querySelector('.page-title').textContent.includes(category),'Category heading did not update: '+category);
+ assert.ok(d.querySelector('.category-chips [data-cat="'+category+'"]').classList.contains('active'),'Selected home category chip must be highlighted: '+category);
+ assert.equal(d.querySelectorAll('.category-chips [data-cat]').length,11,'All home category chips must remain visible after selection: '+category);
 }
 d.getElementById('navCategories').click();
 const exploreTile=d.querySelector('.category-tile[data-cat="Converters"]');
