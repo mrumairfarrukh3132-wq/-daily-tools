@@ -113,7 +113,7 @@ const exploreTile=d.querySelector('.category-tile[data-cat="Converters"]');
 assert.ok(exploreTile,'Explore Categories page is missing the Converters tile');
 exploreTile.click();
 assert.deepEqual(Array.from(d.querySelectorAll('#mainContent [data-tool]')).map(el=>el.dataset.tool),categoryIds['Converters'],'Explore Categories tile did not filter converter tools');
-assert.equal(d.querySelector('.page-title').textContent,'Explore categories','Selecting a category must not navigate away from the categories page');
+assert.ok(d.getElementById('navCategories').classList.contains('active'),'Selecting a category must keep the Explore categories page active');
 assert.ok(d.querySelector('.category-tile[data-cat="Converters"]').classList.contains('active'),'Selected category button must be highlighted');
 assert.equal(d.querySelectorAll('.category-tile').length,10,'All category buttons must remain visible after selection');
 d.getElementById('searchInput').value='BMI';
