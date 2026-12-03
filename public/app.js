@@ -50,10 +50,77 @@ renderGenericTool(x,id);
 }
 function miniHead(x){return '<div class="dialog-head"><button class="icon-btn" id="toolClose">←</button><div><span class="eyebrow">'+x[2]+'</span><h2>'+x[3]+' '+x[1]+'</h2></div><button class="icon-btn" id="toolX">×</button></div><p class="dialog-desc">'+x[4]+'</p>'}
 function mountMini(x){enhanceSelects($('#toolDialog'));$('#toolModal').classList.add('show');document.body.classList.add('modal-open');$('#bottomNav').style.display='none';$('#toolClose').onclick=closeTool;$('#toolX').onclick=closeTool}
+var toolGuides={
+percent:['Percentage workspace','Calculate any percentage of a value.','Enter the base value and percentage, then calculate.','Example: 15% of 2,000 = 300.'],
+discount:['Discount price studio','Compare original and sale prices with savings.','Enter the marked price and discount rate.','Example: 25% off 4,000 saves 1,000.'],
+tax:['Tax breakdown','Calculate tax added to a bill or invoice.','Enter the amount before tax and the tax rate.','Example: 18% tax on 1,000 gives 1,180 total.'],
+profit:['Profit & margin analysis','See earnings, cost recovery and profit margin.','Enter selling price and cost price.','Margin = profit ÷ selling price × 100.'],
+tip:['Tip & bill total','Work out gratuity and the final bill.','Enter the bill and tip percentage.','Example: 10% tip on 2,500 = 250.'],
+split:['Shared bill planner','Divide a bill equally among a group.','Enter the total bill and number of people.','Example: 3,600 split by 4 = 900 each.'],
+emi:['Loan repayment planner','Estimate monthly instalments and repayment cost.','Enter principal, annual interest and loan duration in months.','EMI uses the reducing-balance method.'],
+compound:['Compound growth planner','Project how savings grow with compound interest.','Enter starting amount, annual rate and years.','Growth is compounded annually.'],
+savings:['Savings target planner','Estimate how long it takes to reach a savings goal.','Enter your target and monthly contribution.','The estimate assumes a fixed monthly deposit and no interest.'],
+age:['Age & birthday details','Calculate age from date of birth.','Choose your birth date.','Uses the current date on your device.'],
+datediff:['Date interval calculator','Measure the number of days between two dates.','Choose a start date and an end date.','The result is the absolute calendar-day difference.'],
+adddays:['Date shift planner','Move a date forward or backward by a number of days.','Choose a date and enter a positive or negative day count.','Use negative values to move into the past.'],
+time:['Time duration calculator','Calculate elapsed time between two clock times.','Enter start and end time.','If the end time is earlier, it is treated as the next day.'],
+unix:['Unix timestamp converter','Convert Unix seconds into local date and time.','Paste a timestamp in seconds.','Unix time counts seconds from 1 January 1970 UTC.'],
+length:['Length conversion desk','Convert metric and imperial distance units.','Enter a value and select its source unit.','Base result is shown in metres.'],
+weight:['Weight conversion desk','Convert mass between metric and common imperial units.','Enter a value and select its source unit.','Base result is shown in kilograms.'],
+area:['Area conversion desk','Convert land, room and surface area units.','Enter a value and choose a source unit.','Base result is shown in square metres.'],
+volume:['Volume conversion desk','Convert liquid and capacity measurements.','Enter a value and select a source unit.','Base result is shown in litres.'],
+speed:['Speed conversion desk','Convert travel and motion speeds.','Enter a value and select a source unit.','Base result is shown in kilometres per hour.'],
+data:['Digital storage converter','Convert bytes through terabytes.','Enter a value and choose its source unit.','Uses binary multiples (1 KB = 1,024 bytes).'],
+bmi:['BMI assessment calculator','Estimate body mass index from height and weight.','Enter weight in kg and height in cm.','BMI is a screening measure, not a diagnosis.'],
+calories:['Resting energy estimator','Estimate resting daily energy needs.','Enter weight, height, age and sex used by the formula.','This is an estimate, not a personalised nutrition prescription.'],
+pace:['Running pace tracker','Calculate minutes required per kilometre.','Enter distance and total time in minutes.','Pace = time ÷ distance.'],
+fuel:['Fuel efficiency calculator','Calculate distance travelled per litre.','Enter distance and fuel used.','Efficiency is shown in km/L.'],
+trip:['Trip fuel budget','Estimate fuel required and trip fuel cost.','Enter distance, vehicle efficiency and fuel price per litre.','Estimate excludes tolls and other travel expenses.'],
+words:['Text statistics studio','Count words, characters, spaces and lines.','Paste or type text into the editor.','Counts are updated when you run the tool.'],
+case:['Text case studio','Create uppercase, lowercase and title-case versions.','Paste your text and generate all three formats.','Copy the result to use the format you need.'],
+reverse:['Text reverse studio','Reverse the order of characters in text.','Enter or paste your text.','Emoji and combined Unicode characters are handled as code points.'],
+clean:['Whitespace cleaner','Remove extra spaces and trim line edges.','Paste text containing inconsistent spacing.','Line breaks are preserved.'],
+sort:['Line sorting studio','Sort a list of lines alphabetically.','Put one item on each line.','Blank lines are removed from the sorted output.'],
+password:['Secure password generator','Generate a random password using your device crypto API.','Choose a length from 4 to 128 characters.','Store generated passwords securely; do not reuse them.'],
+random:['Random number generator','Pick a whole number from a chosen range.','Enter minimum and maximum values.','Both endpoints are included.'],
+roman:['Roman numeral converter','Convert whole numbers into Roman numerals.','Enter a whole number from 1 to 3,999.','Uses standard subtractive notation such as IV and IX.'],
+base:['Number base converter','View a decimal integer in binary, octal and hexadecimal.','Enter a non-negative whole number.','Useful for learning and basic programming.'],
+aspect:['Image ratio calculator','Resize an image proportionally without stretching it.','Enter original width, height and your new width.','The calculated height preserves the original ratio.'],
+color:['Color value inspector','Inspect a colour as HEX and RGB.','Choose a colour using the picker.','Copy the HEX or RGB value for design work.'],
+grade:['Marks percentage calculator','Calculate marks percentage from obtained and total marks.','Enter marks obtained and total possible marks.','Obtained marks cannot exceed total marks.'],
+gpa:['GPA average calculator','Find the average of several grade-point values.','Enter grade points separated by commas.','This simple average assumes equal credit weight.'],
+markup:['Selling price planner','Calculate a selling price after adding markup.','Enter cost price and markup percentage.','Markup is calculated on cost, not selling price.'],
+commission:['Sales commission calculator','Calculate commission earned on sales.','Enter total sales and commission rate.','Result is the commission amount.'],
+breakEven:['Break-even planner','Estimate how many units cover fixed costs.','Enter fixed costs, selling price and variable cost per unit.','Selling price must exceed variable cost.'],
+hourly:['Hourly pay calculator','Estimate hourly pay from a monthly salary.','Enter salary, hours per day and working days per month.','Assumes the entered monthly schedule is consistent.'],
+overtime:['Overtime pay calculator','Estimate extra pay for overtime hours.','Enter base hourly rate, overtime hours and pay multiplier.','Example multiplier 1.5 means time-and-a-half.'],
+average:['Statistics desk','Calculate mean, median and item count.','Enter numbers separated by commas or spaces.','Median is the middle value after sorting.'],
+duplicate:['Duplicate line remover','Keep the first occurrence of each line.','Paste a list with one item per line.','Original order is preserved.'],
+countdown:['Date countdown','Count days remaining until a target date.','Choose the target date.','Past dates show a negative day count.'],
+percentagechange:['Percentage change analyzer','Measure percentage increase or decrease.','Enter old value and new value.','Change is measured against the absolute old value.'],
+round:['Precision & rounding tool','Round a number to a selected decimal precision.','Enter a number and decimal places from 0 to 12.','Uses standard JavaScript decimal formatting.']
+};
+function sampleValues(id){
+var samples={percent:{a:'2000',b:'15'},discount:{a:'4000',b:'25'},tax:{a:'1000',b:'18'},profit:{a:'1500',b:'900'},tip:{a:'2500',b:'10'},split:{a:'3600',b:'4'},emi:{a:'500000',b:'12',c:'36'},compound:{a:'10000',b:'8',c:'5'},savings:{a:'50000',b:'5000'},age:{a:'2000-01-01'},datediff:{a:'2026-01-01',b:'2026-12-03'},adddays:{a:'2026-12-03',b:'30'},time:{a:'09:00',b:'17:30'},unix:{a:'1796300000'},length:{a:'5',unit:'km'},weight:{a:'70',unit:'kg'},area:{a:'5',unit:'acre'},volume:{a:'2',unit:'US gallon'},speed:{a:'60',unit:'mph'},data:{a:'2',unit:'GB'},bmi:{a:'70',b:'175'},calories:{a:'70',b:'175',c:'30',sex:'Male'},pace:{a:'5',b:'30'},fuel:{a:'500',b:'35'},trip:{a:'500',b:'15',c:'280'},words:{a:'Daily Tools makes everyday tasks simpler.'},case:{a:'daily tools makes life easier'},reverse:{a:'Daily Tools'},clean:{a:'  Daily   Tools   is   useful  '},sort:{a:'Banana\nApple\nMango'},password:{a:'16'},random:{a:'1',b:'100'},roman:{a:'2026'},base:{a:'255'},aspect:{a:'1920',b:'1080',c:'1280'},grade:{a:'85',b:'100'},gpa:{a:'3, 3.5, 4'},markup:{a:'1000',b:'30'},commission:{a:'50000',b:'5'},breakEven:{a:'100000',b:'500',c:'300'},hourly:{a:'60000',b:'8',c:'26'},overtime:{a:'300',b:'5',c:'1.5'},average:{a:'12, 18, 20, 25'},duplicate:{a:'Apple\nBanana\nApple'},countdown:{a:'2027-01-01'},percentagechange:{a:'100',b:'125'},round:{a:'3.14159265',b:'2'}};
+return samples[id]||{};
+}
 function renderGenericTool(x,id){
+var guide=toolGuides[id]||[x[1],x[4],'Enter the values below and calculate.','Review the result and copy it when ready.'];
 var fs=fields[id],body=fs.map(function(f){var lab=f[0],ty=f[1],key=f[2],extra=f[3]||'';var el=ty==='textarea'?'<textarea id="f_'+key+'" rows="4" placeholder="'+extra+'"></textarea>':ty==='select'?'<select id="f_'+key+'">'+extra.split(',').map(o=>'<option>'+o+'</option>').join('')+'</select>':'<input id="f_'+key+'" type="'+ty+'" '+(ty==='number'?'step="any"':'')+' '+(ty==='color'?'value="#1677ff"':'')+' placeholder="'+extra+'">';return '<label class="input-field"><span>'+lab+'</span>'+el+'</label>'}).join('');
-$('#toolDialog').innerHTML=miniHead(x)+'<div class="field-grid">'+body+'</div><div class="dialog-actions"><button class="primary-btn" id="runTool">'+t('calculate')+'</button><button class="outline-btn" id="resetTool">'+t('reset')+'</button></div><section id="toolResult" class="result-panel" hidden><span>'+t('result')+'</span><div id="resultValue"></div><button class="copy-btn" id="copyResult">'+t('copy')+'</button></section><button class="favorite-btn" id="favoriteTool">☆ Save as favorite</button>';
-mountMini(x);$('#runTool').onclick=function(){run(id)};$('#resetTool').onclick=function(){$$('.input-field input,.input-field textarea').forEach(e=>e.value=e.type==='color'?'#1677ff':'');$('#toolResult').hidden=true};$('#copyResult').onclick=copyCurrentResult;bindFavorite(id);
+var sample=sampleValues(id),history=get('dt-history-'+id,[]);
+var historyHtml=history.length?'<section class="mini-history"><div class="mini-section-head"><b>Recent results</b><button type="button" id="clearToolHistory">Clear</button></div>'+history.slice(0,4).map((v,i)=>'<button type="button" class="mini-history-row" data-history="'+i+'"><span>↺</span><span>'+v.replace(/</g,'&lt;').slice(0,100)+'</span></button>').join('')+'</section>':'';
+var how='<section class="mini-guide"><div class="mini-guide-icon">✦</div><div><b>How it works</b><p>'+guide[2]+'</p><small>'+guide[3]+'</small></div></section>';
+$('#toolDialog').innerHTML=miniHead(x)+'<section class="mini-tool-banner"><div><span class="mini-kicker">YOUR WORKSPACE</span><h3>'+guide[0]+'</h3><p>'+guide[1]+'</p></div><span class="mini-tool-symbol">'+x[3]+'</span></section><div class="mini-workspace-top"><span>INPUT DETAILS</span><button type="button" id="fillExample">↳ Try example</button></div><div class="field-grid mini-fields">'+body+'</div><div class="dialog-actions mini-actions"><button class="primary-btn" id="runTool">'+t('calculate')+' <span>→</span></button><button class="outline-btn" id="resetTool">'+t('reset')+'</button></div><section id="toolResult" class="result-panel mini-result" hidden><div class="result-topline"><span>'+t('result')+'</span><span class="result-check">✓ Calculated</span></div><div id="resultValue"></div><div class="result-buttons"><button class="copy-btn" id="copyResult">'+t('copy')+'</button><button class="copy-btn" id="saveResult">☆ Save result</button></div></section>'+how+historyHtml+'<button class="favorite-btn" id="favoriteTool">☆ Save as favorite</button>';
+mountMini(x);
+function applyValues(obj){Object.keys(obj).forEach(function(k){var el=$('#f_'+k);if(el){el.value=obj[k];if(el.tagName==='SELECT'){el.dispatchEvent(new Event('change',{bubbles:true}))}}})}
+$('#fillExample').onclick=function(){applyValues(sample);$('#toolResult').hidden=true};
+$('#runTool').onclick=function(){run(id);if(!$('#toolResult').hidden&&resultText){var hist=get('dt-history-'+id,[]);hist.unshift(resultText);set('dt-history-'+id,hist.slice(0,8));}};
+$('#resetTool').onclick=function(){$$('.input-field input,.input-field textarea').forEach(e=>e.value=e.type==='color'?'#1677ff':'');$$('.input-field select').forEach(e=>e.selectedIndex=0);$('#toolResult').hidden=true};
+$('#copyResult').onclick=copyCurrentResult;
+$('#saveResult').onclick=function(){if(resultText){var saved=get('dt-saved-results',[]);saved.unshift({tool:id,result:resultText,at:new Date().toISOString()});set('dt-saved-results',saved.slice(0,50));$('#saveResult').textContent='✓ Saved'}}; 
+if($('#clearToolHistory'))$('#clearToolHistory').onclick=function(){set('dt-history-'+id,[]);renderGenericTool(x,id)};
+$$('[data-history]').forEach(function(btn){btn.onclick=function(){var v=get('dt-history-'+id,[])[Number(btn.dataset.history)];if(v){resultText=v;$('#resultValue').textContent=v;$('#toolResult').hidden=false}}});
+bindFavorite(id);
 }
 function copyCurrentResult(){var text=resultText;if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).catch(function(){fallbackCopy(text)});else fallbackCopy(text)}
 function bindFavorite(id){$('#favoriteTool').onclick=function(){var fav=get('dt-favs',[]);if(fav.includes(id))fav=fav.filter(function(x){return x!==id});else fav.push(id);set('dt-favs',fav);$('#favoriteTool').textContent=(fav.includes(id)?'★ Saved':'☆ Save as favorite')}}
