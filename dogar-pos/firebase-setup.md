@@ -3,13 +3,18 @@
 Use the existing Firebase project:
 
 - Firebase project ID: `committee-plus`
-- Existing project belongs to Committee Plus; do not change its existing app configuration, authentication providers, Firestore data, or security rules as part of POS setup.
+- Firebase project number / sender ID: `554139632266`
+- Dogar POS Android package name: `com.dogarfoods.pos`
+- Dogar POS Android app ID: `1:554139632266:android:de6d14a929ba07f820e373`
+- Committee Plus Android app ID (reference only; never use for POS): `1:554139632266:android:411c6078d18e749c20e373`
+
+The POS app registration has been confirmed by the owner. The app-specific ID above came from the POS client entry in the downloaded `google-services.json`.
 
 ## Important: separate Android app registration
 
-Reusing the Firebase project does NOT mean reusing the Committee Plus Android app ID or package configuration.
+Reusing the Firebase project does NOT mean reusing the Committee Plus Android app ID or package configuration. Dogar POS has its own Android package and app ID. Keep the POS-specific `google-services.json` separate from Committee Plus configuration. Generate POS-specific Flutter Firebase options from the POS client entry only.
 
-Register a second Android app inside the existing `committee-plus` Firebase project for Dogar POS, with its own unique Android application ID (proposed: `com.dogarfoods.pos`). Download the POS-specific `google-services.json` and generate POS-specific Flutter Firebase options. Do not copy the Committee Plus `appId` into the POS app.
+Do not commit `google-services.json`, API keys, service-account files, or other credentials to a public repository. Firebase client API keys are not server secrets by themselves, but still avoid posting configuration unnecessarily; protect data with correct Firebase Security Rules and API restrictions where applicable.
 
 ## Data isolation
 
@@ -27,12 +32,12 @@ Every POS document must carry a `restaurantId` where relevant. Security rules mu
 
 ## Free-tier caution
 
-Firestore Spark usage limits apply across the entire Firebase project, so Committee Plus and POS share the same quota. Monitor reads, writes, storage, and authentication usage. Do not enable paid billing or Firebase Storage for this project unless the owner explicitly approves.
+Firestore Spark usage limits apply across the entire Firebase project, so Committee Plus and POS share the same quota. Monitor reads, writes, and authentication usage. Do not enable paid billing or Firebase Storage unless the owner explicitly approves.
 
 ## Next implementation steps
 
-1. Owner registers the separate POS Android app in Firebase Console.
-2. Add POS-specific Firebase config files to the POS app.
+1. POS Android registration confirmed.
+2. Retrieve the POS-specific Firebase configuration locally; do not send it in chat or commit it to the repository.
 3. Review current Firestore rules and create a tested combined ruleset preserving Committee Plus access.
 4. Implement restaurant-scoped POS collections and role checks.
 5. Test two or more devices, offline order queue, and printer routing.
