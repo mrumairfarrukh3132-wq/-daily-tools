@@ -119,12 +119,11 @@ let dom;
     }
   }
 
-  await new Promise(resolve => setTimeout(resolve, 0));
   dom.window.close();
   if (failures.length) {
     console.error('Tool tests failed:', JSON.stringify(failures, null, 2));
-    process.exitCode = 1;
-  } else {
-    console.log(`PASS: all ${ids.length} tools opened and returned visible results (including scientific calculator).`);
+    process.exit(1);
   }
-})().catch(error => { console.error(error); dom?.window.close(); process.exitCode = 1; });
+  console.log(`PASS: all ${ids.length} tools opened and returned visible results (including scientific calculator).`);
+  process.exit(0);
+})().catch(error => { console.error(error); dom?.window.close(); process.exit(1); });
